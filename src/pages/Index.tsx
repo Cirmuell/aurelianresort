@@ -7,7 +7,6 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 // Images
-import heroImage from "@/assets/hero-apartment.jpg";
 import apartment1 from "@/assets/apartment-1.jpg";
 import apartment2 from "@/assets/apartment-2.jpg";
 import apartment3 from "@/assets/apartment-3.jpg";
@@ -46,7 +45,7 @@ const Index = () => {
       <CustomCursor />
       <Header />
       <main>
-        <Hero heroImage={heroImage} />
+        <Hero />
         <FeaturedApartments apartments={apartments} />
         <About aboutImage={aboutImage} />
         <Contact />
