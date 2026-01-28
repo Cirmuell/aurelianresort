@@ -1,15 +1,63 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Menu, X, User, Heart, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { supabase } from "@/integrations/supabase/client";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user || null);
+      }
+    );
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user || null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate("/");
+  };
 
   const navItems = [
-    { label: "Apartments", href: "#apartments" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Apartments", href: "/apartments" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
   ];
+
+  const isHomePage = location.pathname === "/";
+
+  const handleNavClick = (href: string) => {
+    setIsOpen(false);
+    if (href.startsWith("/#")) {
+      if (isHomePage) {
+        const element = document.querySelector(href.replace("/", ""));
+        element?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate(href);
+      }
+    } else {
+      navigate(href);
+    }
+  };
 
   return (
     <motion.header
@@ -21,32 +69,70 @@ const Header = () => {
       <nav className="container mx-auto px-4 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="#" className="font-serif text-xl lg:text-2xl font-medium text-foreground">
+          <Link
+            to="/"
+            className="font-serif text-xl lg:text-2xl font-medium text-foreground"
+          >
             Maison
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8 lg:gap-12">
             {navItems.map((item) => (
-              <a
+              <button
                 key={item.label}
-                href={item.href}
+                onClick={() => handleNavClick(item.href)}
                 className="link-underline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.label}
-              </a>
+              </button>
             ))}
           </div>
 
-          {/* CTA Button */}
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="hidden md:inline-flex px-5 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:opacity-90 transition-opacity"
-          >
-            Book a Visit
-          </motion.a>
+          {/* Auth Section */}
+          <div className="hidden md:flex items-center gap-4">
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="rounded-full">
+                    <User size={20} />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48 bg-popover">
+                  <DropdownMenuItem onClick={() => navigate("/dashboard")}>
+                    <User size={16} className="mr-2" />
+                    Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate("/dashboard")}>
+                    <Heart size={16} className="mr-2" />
+                    Favorites
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleSignOut}>
+                    <LogOut size={16} className="mr-2" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button
+                variant="ghost"
+                onClick={() => navigate("/auth")}
+                className="text-sm"
+              >
+                Sign In
+              </Button>
+            )}
+
+            <motion.button
+              onClick={() => handleNavClick("/#contact")}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:opacity-90 transition-opacity"
+            >
+              Book a Visit
+            </motion.button>
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -71,28 +157,69 @@ const Header = () => {
       >
         <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
           {navItems.map((item, index) => (
-            <motion.a
+            <motion.button
               key={item.label}
-              href={item.href}
               initial={{ x: -20, opacity: 0 }}
               animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
               transition={{ delay: index * 0.1 }}
-              onClick={() => setIsOpen(false)}
-              className="text-lg font-medium text-foreground py-2"
+              onClick={() => handleNavClick(item.href)}
+              className="text-lg font-medium text-foreground py-2 text-left"
             >
               {item.label}
-            </motion.a>
+            </motion.button>
           ))}
-          <motion.a
-            href="#contact"
+
+          {user ? (
+            <>
+              <motion.button
+                initial={{ x: -20, opacity: 0 }}
+                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                transition={{ delay: 0.3 }}
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate("/dashboard");
+                }}
+                className="text-lg font-medium text-foreground py-2 text-left"
+              >
+                Dashboard
+              </motion.button>
+              <motion.button
+                initial={{ x: -20, opacity: 0 }}
+                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                transition={{ delay: 0.4 }}
+                onClick={() => {
+                  setIsOpen(false);
+                  handleSignOut();
+                }}
+                className="text-lg font-medium text-muted-foreground py-2 text-left"
+              >
+                Sign Out
+              </motion.button>
+            </>
+          ) : (
+            <motion.button
+              initial={{ x: -20, opacity: 0 }}
+              animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+              transition={{ delay: 0.3 }}
+              onClick={() => {
+                setIsOpen(false);
+                navigate("/auth");
+              }}
+              className="text-lg font-medium text-foreground py-2 text-left"
+            >
+              Sign In
+            </motion.button>
+          )}
+
+          <motion.button
             initial={{ x: -20, opacity: 0 }}
             animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-            transition={{ delay: 0.3 }}
-            onClick={() => setIsOpen(false)}
+            transition={{ delay: 0.5 }}
+            onClick={() => handleNavClick("/#contact")}
             className="mt-4 inline-flex justify-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-full"
           >
             Book a Visit
-          </motion.a>
+          </motion.button>
         </div>
       </motion.div>
     </motion.header>

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import ApartmentCard from "./ApartmentCard";
 
 interface Apartment {
@@ -8,6 +9,7 @@ interface Apartment {
   bedrooms: number;
   size: string;
   price: string;
+  slug?: string;
 }
 
 interface FeaturedApartmentsProps {
@@ -41,16 +43,19 @@ const FeaturedApartments = ({ apartments }: FeaturedApartmentsProps) => {
               Handpicked apartments for discerning tastes
             </motion.h2>
             
-            <motion.a
-              href="#apartments"
+            <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="link-underline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors self-start lg:self-auto"
             >
-              View All Listings
-            </motion.a>
+              <Link
+                to="/apartments"
+                className="link-underline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >
+                View All Listings
+              </Link>
+            </motion.div>
           </div>
         </div>
 
