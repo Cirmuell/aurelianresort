@@ -14,7 +14,234 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      apartments: {
+        Row: {
+          address: string | null
+          amenities: string[] | null
+          available: boolean
+          bathrooms: number
+          bedrooms: number
+          created_at: string
+          description: string | null
+          featured: boolean
+          floor_plan_url: string | null
+          id: string
+          images: string[] | null
+          latitude: number | null
+          location: string
+          longitude: number | null
+          neighborhood: string | null
+          price_monthly: number
+          size_sqft: number | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          amenities?: string[] | null
+          available?: boolean
+          bathrooms?: number
+          bedrooms?: number
+          created_at?: string
+          description?: string | null
+          featured?: boolean
+          floor_plan_url?: string | null
+          id?: string
+          images?: string[] | null
+          latitude?: number | null
+          location: string
+          longitude?: number | null
+          neighborhood?: string | null
+          price_monthly: number
+          size_sqft?: number | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          amenities?: string[] | null
+          available?: boolean
+          bathrooms?: number
+          bedrooms?: number
+          created_at?: string
+          description?: string | null
+          featured?: boolean
+          floor_plan_url?: string | null
+          id?: string
+          images?: string[] | null
+          latitude?: number | null
+          location?: string
+          longitude?: number | null
+          neighborhood?: string | null
+          price_monthly?: number
+          size_sqft?: number | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      favorites: {
+        Row: {
+          apartment_id: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          apartment_id: string
+          created_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          apartment_id?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_apartment_id_fkey"
+            columns: ["apartment_id"]
+            isOneToOne: false
+            referencedRelation: "apartments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          budget_max: number | null
+          budget_min: number | null
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          preferred_bedrooms: number[] | null
+          preferred_locations: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          budget_max?: number | null
+          budget_min?: number | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          preferred_bedrooms?: number[] | null
+          preferred_locations?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          budget_max?: number | null
+          budget_min?: number | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          preferred_bedrooms?: number[] | null
+          preferred_locations?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          apartment_id: string | null
+          avatar_url: string | null
+          created_at: string
+          featured: boolean
+          id: string
+          location: string | null
+          name: string
+          rating: number
+          review: string
+        }
+        Insert: {
+          apartment_id?: string | null
+          avatar_url?: string | null
+          created_at?: string
+          featured?: boolean
+          id?: string
+          location?: string | null
+          name: string
+          rating: number
+          review: string
+        }
+        Update: {
+          apartment_id?: string | null
+          avatar_url?: string | null
+          created_at?: string
+          featured?: boolean
+          id?: string
+          location?: string | null
+          name?: string
+          rating?: number
+          review?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "testimonials_apartment_id_fkey"
+            columns: ["apartment_id"]
+            isOneToOne: false
+            referencedRelation: "apartments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      viewing_requests: {
+        Row: {
+          apartment_id: string
+          created_at: string
+          id: string
+          message: string | null
+          preferred_date: string
+          preferred_time: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          apartment_id: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          preferred_date: string
+          preferred_time: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          apartment_id?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          preferred_date?: string
+          preferred_time?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "viewing_requests_apartment_id_fkey"
+            columns: ["apartment_id"]
+            isOneToOne: false
+            referencedRelation: "apartments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

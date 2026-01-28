@@ -88,7 +88,7 @@ const Hero = () => {
         <motion.img
           src={heroBuilding}
           alt="Modern luxury building"
-          className="w-[90%] sm:w-[85%] lg:w-[80%] max-w-[1100px] h-auto object-contain relative"
+          className="w-full max-w-none h-auto object-contain relative"
           style={{ marginBottom: "-2%" }}
           initial={{ 
             y: "-120vh", 
