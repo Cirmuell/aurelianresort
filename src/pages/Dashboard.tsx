@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Heart, Calendar, User, LogOut, Trash2 } from "lucide-react";
+import { Heart, Calendar, User, LogOut, Trash2, Pencil, X, Check, MapPin } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
@@ -44,6 +47,16 @@ interface Profile {
   budget_max: number | null;
 }
 
+const locations = [
+  "Manhattan",
+  "Brooklyn",
+  "SoHo",
+  "Williamsburg",
+  "Chelsea",
+  "East Village",
+  "Brooklyn Heights",
+];
+
 const Dashboard = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState<any>(null);
@@ -51,6 +64,15 @@ const Dashboard = () => {
   const [favorites, setFavorites] = useState<Favorite[]>([]);
   const [viewingRequests, setViewingRequests] = useState<ViewingRequest[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({
+    full_name: "",
+    phone: "",
+    preferred_locations: [] as string[],
+    budget_min: "",
+    budget_max: "",
+  });
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -90,6 +112,15 @@ const Dashboard = () => {
       .maybeSingle();
 
     setProfile(profileData);
+    if (profileData) {
+      setEditForm({
+        full_name: profileData.full_name || "",
+        phone: profileData.phone || "",
+        preferred_locations: profileData.preferred_locations || [],
+        budget_min: profileData.budget_min?.toString() || "",
+        budget_max: profileData.budget_max?.toString() || "",
+      });
+    }
 
     // Fetch favorites with apartment details
     const { data: favoritesData } = await supabase
@@ -174,6 +205,51 @@ const Dashboard = () => {
     }
   };
 
+  const handleLocationToggle = (location: string) => {
+    setEditForm((prev) => ({
+      ...prev,
+      preferred_locations: prev.preferred_locations.includes(location)
+        ? prev.preferred_locations.filter((l) => l !== location)
+        : [...prev.preferred_locations, location],
+    }));
+  };
+
+  const handleSaveProfile = async () => {
+    if (!user) return;
+    setSaving(true);
+
+    const updates = {
+      full_name: editForm.full_name || null,
+      phone: editForm.phone || null,
+      preferred_locations: editForm.preferred_locations.length > 0 ? editForm.preferred_locations : null,
+      budget_min: editForm.budget_min ? parseInt(editForm.budget_min) : null,
+      budget_max: editForm.budget_max ? parseInt(editForm.budget_max) : null,
+      updated_at: new Date().toISOString(),
+    };
+
+    const { error } = await supabase
+      .from("profiles")
+      .update(updates)
+      .eq("user_id", user.id);
+
+    setSaving(false);
+
+    if (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update profile.",
+        variant: "destructive",
+      });
+    } else {
+      setProfile((prev) => prev ? { ...prev, ...updates } : null);
+      setIsEditing(false);
+      toast({
+        title: "Profile updated",
+        description: "Your profile has been saved successfully.",
+      });
+    }
+  };
+
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -185,13 +261,13 @@ const Dashboard = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "confirmed":
-        return "bg-green-100 text-green-800";
+        return "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400";
       case "cancelled":
-        return "bg-red-100 text-red-800";
+        return "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400";
       case "completed":
-        return "bg-blue-100 text-blue-800";
+        return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400";
       default:
-        return "bg-yellow-100 text-yellow-800";
+        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400";
     }
   };
 
@@ -212,7 +288,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       <CustomCursor />
       <Header />
 
@@ -224,16 +300,16 @@ const Dashboard = () => {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8"
           >
-            <div>
-              <h1 className="font-serif text-3xl lg:text-4xl font-medium text-foreground mb-2">
+            <div className="min-w-0">
+              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-foreground mb-2 truncate">
                 Welcome, {profile?.full_name || "there"}
               </h1>
-              <p className="text-muted-foreground">{user?.email}</p>
+              <p className="text-muted-foreground text-sm sm:text-base truncate">{user?.email}</p>
             </div>
             <Button
               variant="outline"
               onClick={handleSignOut}
-              className="self-start"
+              className="self-start flex-shrink-0"
             >
               <LogOut size={18} className="mr-2" />
               Sign Out
@@ -242,18 +318,18 @@ const Dashboard = () => {
 
           {/* Tabs */}
           <Tabs defaultValue="favorites" className="w-full">
-            <TabsList className="mb-8">
-              <TabsTrigger value="favorites" className="gap-2">
-                <Heart size={16} />
-                Favorites ({favorites.length})
+            <TabsList className="mb-8 w-full sm:w-auto flex overflow-x-auto">
+              <TabsTrigger value="favorites" className="gap-1 sm:gap-2 text-xs sm:text-sm flex-shrink-0">
+                <Heart size={14} className="sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">Favorites</span> ({favorites.length})
               </TabsTrigger>
-              <TabsTrigger value="viewings" className="gap-2">
-                <Calendar size={16} />
-                Viewing Requests ({viewingRequests.length})
+              <TabsTrigger value="viewings" className="gap-1 sm:gap-2 text-xs sm:text-sm flex-shrink-0">
+                <Calendar size={14} className="sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">Viewings</span> ({viewingRequests.length})
               </TabsTrigger>
-              <TabsTrigger value="profile" className="gap-2">
-                <User size={16} />
-                Profile
+              <TabsTrigger value="profile" className="gap-1 sm:gap-2 text-xs sm:text-sm flex-shrink-0">
+                <User size={14} className="sm:w-4 sm:h-4" />
+                <span className="hidden sm:inline">Profile</span>
               </TabsTrigger>
             </TabsList>
 
@@ -277,7 +353,7 @@ const Dashboard = () => {
                   </Button>
                 </motion.div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {favorites.map((favorite, index) => (
                     <motion.div
                       key={favorite.id}
@@ -299,11 +375,11 @@ const Dashboard = () => {
                         />
                       </div>
                       <div className="p-4">
-                        <p className="text-sm text-muted-foreground mb-1">
+                        <p className="text-sm text-muted-foreground mb-1 truncate">
                           {favorite.apartment.location}
                         </p>
                         <h3
-                          className="font-serif text-lg font-medium text-foreground mb-2 cursor-pointer hover:text-accent transition-colors"
+                          className="font-serif text-lg font-medium text-foreground mb-2 cursor-pointer hover:text-accent transition-colors truncate"
                           onClick={() =>
                             navigate(`/apartments/${favorite.apartment.slug}`)
                           }
@@ -362,30 +438,30 @@ const Dashboard = () => {
                       transition={{ delay: index * 0.1 }}
                       className="bg-card border border-border rounded-xl p-4 sm:p-6"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div>
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                        <div className="min-w-0">
                           <h3
-                            className="font-serif text-lg font-medium text-foreground cursor-pointer hover:text-accent transition-colors"
+                            className="font-serif text-base sm:text-lg font-medium text-foreground cursor-pointer hover:text-accent transition-colors truncate"
                             onClick={() =>
                               navigate(`/apartments/${request.apartment.slug}`)
                             }
                           >
                             {request.apartment.title}
                           </h3>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-muted-foreground truncate">
                             {request.apartment.location}
                           </p>
                         </div>
                         <span
-                          className={`px-3 py-1 rounded-full text-xs font-medium capitalize self-start ${getStatusColor(
+                          className={`px-3 py-1 rounded-full text-xs font-medium capitalize self-start flex-shrink-0 ${getStatusColor(
                             request.status
                           )}`}
                         >
                           {request.status}
                         </span>
                       </div>
-                      <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                      <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm text-muted-foreground">
                           <span>
                             {new Date(request.preferred_date).toLocaleDateString(
                               "en-US",
@@ -403,6 +479,7 @@ const Dashboard = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => cancelRequest(request.id)}
+                            className="self-start"
                           >
                             Cancel Request
                           </Button>
@@ -421,46 +498,179 @@ const Dashboard = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="max-w-2xl"
               >
-                <div className="bg-card border border-border rounded-2xl p-6">
-                  <h2 className="font-serif text-xl font-medium text-foreground mb-6">
-                    Profile Information
-                  </h2>
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-sm text-muted-foreground">Full Name</p>
-                      <p className="text-foreground">
-                        {profile?.full_name || "Not set"}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Email</p>
-                      <p className="text-foreground">{user?.email}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Phone</p>
-                      <p className="text-foreground">
-                        {profile?.phone || "Not set"}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">
-                        Preferred Locations
-                      </p>
-                      <p className="text-foreground">
-                        {profile?.preferred_locations?.join(", ") || "Not set"}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Budget Range</p>
-                      <p className="text-foreground">
-                        {profile?.budget_min && profile?.budget_max
-                          ? `${formatPrice(profile.budget_min)} - ${formatPrice(
-                              profile.budget_max
-                            )}`
-                          : "Not set"}
-                      </p>
-                    </div>
+                <div className="bg-card border border-border rounded-2xl p-4 sm:p-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="font-serif text-xl font-medium text-foreground">
+                      Profile Information
+                    </h2>
+                    {!isEditing ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setIsEditing(true)}
+                      >
+                        <Pencil size={16} className="mr-2" />
+                        Edit
+                      </Button>
+                    ) : (
+                      <div className="flex gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setIsEditing(false);
+                            if (profile) {
+                              setEditForm({
+                                full_name: profile.full_name || "",
+                                phone: profile.phone || "",
+                                preferred_locations: profile.preferred_locations || [],
+                                budget_min: profile.budget_min?.toString() || "",
+                                budget_max: profile.budget_max?.toString() || "",
+                              });
+                            }
+                          }}
+                        >
+                          <X size={16} className="mr-1" />
+                          Cancel
+                        </Button>
+                        <Button
+                          size="sm"
+                          onClick={handleSaveProfile}
+                          disabled={saving}
+                        >
+                          <Check size={16} className="mr-1" />
+                          {saving ? "Saving..." : "Save"}
+                        </Button>
+                      </div>
+                    )}
                   </div>
+
+                  {isEditing ? (
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="full_name">Full Name</Label>
+                          <Input
+                            id="full_name"
+                            value={editForm.full_name}
+                            onChange={(e) =>
+                              setEditForm({ ...editForm, full_name: e.target.value })
+                            }
+                            placeholder="Enter your name"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="phone">Phone Number</Label>
+                          <Input
+                            id="phone"
+                            value={editForm.phone}
+                            onChange={(e) =>
+                              setEditForm({ ...editForm, phone: e.target.value })
+                            }
+                            placeholder="Enter your phone"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label>Preferred Locations</Label>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                          {locations.map((location) => (
+                            <label
+                              key={location}
+                              className="flex items-center gap-2 cursor-pointer text-sm"
+                            >
+                              <Checkbox
+                                checked={editForm.preferred_locations.includes(location)}
+                                onCheckedChange={() => handleLocationToggle(location)}
+                              />
+                              <span className="text-muted-foreground">{location}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="budget_min">Minimum Budget</Label>
+                          <Input
+                            id="budget_min"
+                            type="number"
+                            value={editForm.budget_min}
+                            onChange={(e) =>
+                              setEditForm({ ...editForm, budget_min: e.target.value })
+                            }
+                            placeholder="$0"
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="budget_max">Maximum Budget</Label>
+                          <Input
+                            id="budget_max"
+                            type="number"
+                            value={editForm.budget_max}
+                            onChange={(e) =>
+                              setEditForm({ ...editForm, budget_max: e.target.value })
+                            }
+                            placeholder="$10,000"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-sm text-muted-foreground">Full Name</p>
+                          <p className="text-foreground">
+                            {profile?.full_name || "Not set"}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground">Email</p>
+                          <p className="text-foreground truncate">{user?.email}</p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-sm text-muted-foreground">Phone</p>
+                          <p className="text-foreground">
+                            {profile?.phone || "Not set"}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-muted-foreground">Budget Range</p>
+                          <p className="text-foreground">
+                            {profile?.budget_min && profile?.budget_max
+                              ? `${formatPrice(profile.budget_min)} - ${formatPrice(
+                                  profile.budget_max
+                                )}`
+                              : "Not set"}
+                          </p>
+                        </div>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Preferred Locations
+                        </p>
+                        {profile?.preferred_locations && profile.preferred_locations.length > 0 ? (
+                          <div className="flex flex-wrap gap-2">
+                            {profile.preferred_locations.map((location) => (
+                              <span
+                                key={location}
+                                className="inline-flex items-center gap-1 px-3 py-1 bg-secondary rounded-full text-sm"
+                              >
+                                <MapPin size={12} />
+                                {location}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-foreground">Not set</p>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             </TabsContent>
