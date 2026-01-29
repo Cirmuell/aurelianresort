@@ -1,25 +1,35 @@
 import { motion } from "framer-motion";
 import { Instagram, Twitter, Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const links = {
     company: [
-      { label: "About Us", href: "#about" },
-      { label: "Careers", href: "#" },
-      { label: "Press", href: "#" },
+      { label: "About Us", href: "/#about", isAnchor: true },
+      { label: "Careers", href: "/careers", isRoute: true },
+      { label: "Press", href: "/press", isRoute: true },
     ],
     support: [
-      { label: "Contact", href: "#contact" },
-      { label: "FAQ", href: "#" },
-      { label: "Terms", href: "#" },
+      { label: "Contact", href: "/#contact", isAnchor: true },
+      { label: "FAQ", href: "/faq", isRoute: true },
+      { label: "Terms", href: "/terms", isRoute: true },
     ],
     social: [
-      { icon: Instagram, href: "#", label: "Instagram" },
-      { icon: Twitter, href: "#", label: "Twitter" },
-      { icon: Linkedin, href: "#", label: "LinkedIn" },
+      { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+      { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+      { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
     ],
+  };
+
+  const handleAnchorClick = (href: string) => {
+    if (window.location.pathname === "/") {
+      const element = document.querySelector(href.replace("/", ""));
+      element?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.location.href = href;
+    }
   };
 
   return (
@@ -28,9 +38,9 @@ const Footer = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
-            <a href="#" className="font-serif text-2xl font-medium text-foreground">
+            <Link to="/" className="font-serif text-2xl font-medium text-foreground">
               Maison
-            </a>
+            </Link>
             <p className="text-muted-foreground text-sm mt-3 max-w-xs">
               Curated apartments for those who appreciate thoughtful design and modern living.
             </p>
@@ -42,12 +52,21 @@ const Footer = () => {
             <ul className="space-y-3">
               {links.company.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => handleAnchorClick(link.href)}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -59,12 +78,21 @@ const Footer = () => {
             <ul className="space-y-3">
               {links.support.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => handleAnchorClick(link.href)}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -78,6 +106,8 @@ const Footer = () => {
                 <motion.a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
@@ -96,12 +126,12 @@ const Footer = () => {
             © {currentYear} Maison. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Privacy Policy
-            </a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            </Link>
+            <Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Terms of Service
-            </a>
+            </Link>
           </div>
         </div>
       </div>

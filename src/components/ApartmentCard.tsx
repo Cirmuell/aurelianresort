@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { MapPin, Maximize2, Bed } from "lucide-react";
+import { MapPin, Maximize2, Bed, ArrowUpRight } from "lucide-react";
 
 interface ApartmentCardProps {
   image: string;
@@ -36,58 +36,61 @@ const ApartmentCard = ({
         delay: index * 0.15,
         ease: [0.4, 0, 0.2, 1],
       }}
-      className="group cursor-pointer"
+      className="group"
     >
       <CardWrapper {...(cardProps as any)} className="block">
         {/* Image Container */}
-        <div className="image-zoom relative aspect-[4/5] sm:aspect-[3/4] rounded-2xl mb-4 lg:mb-6 overflow-hidden bg-muted">
+        <div className="relative aspect-[4/5] sm:aspect-[3/4] rounded-2xl mb-5 overflow-hidden bg-muted">
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
           />
-          
-          {/* Overlay on hover */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileHover={{ opacity: 1 }}
-            className="absolute inset-0 bg-foreground/10 flex items-center justify-center"
-          >
-            <span className="px-6 py-3 bg-background text-foreground font-medium rounded-full text-sm">
-              View Details
-            </span>
-          </motion.div>
-        </div>
 
-        {/* Content */}
-        <div className="space-y-2 lg:space-y-3">
-          {/* Location */}
-          <div className="flex items-center gap-1.5 text-muted-foreground">
-            <MapPin size={14} />
-            <span className="text-sm">{location}</span>
-          </div>
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
 
-          {/* Title */}
-          <h3 className="font-serif text-xl lg:text-2xl font-medium text-foreground group-hover:text-accent transition-colors">
-            {title}
-          </h3>
-
-          {/* Features */}
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1.5">
-              <Bed size={14} />
-              <span>{bedrooms === 0 ? "Studio" : `${bedrooms} Bed`}</span>
+          {/* Price & CTA Overlay */}
+          <div className="absolute inset-0 flex flex-col justify-between p-5">
+            {/* Top - Arrow */}
+            <div className="self-end">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileHover={{ scale: 1.1 }}
+                className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg"
+              >
+                <ArrowUpRight size={18} className="text-foreground" />
+              </motion.div>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Maximize2 size={14} />
-              <span>{size}</span>
+
+            {/* Bottom - Info */}
+            <div className="text-white">
+              <div className="flex items-center gap-1.5 mb-2">
+                <MapPin size={14} className="opacity-80" />
+                <span className="text-sm opacity-90">{location}</span>
+              </div>
+              <h3 className="font-serif text-xl lg:text-2xl font-medium mb-3">
+                {title}
+              </h3>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3 text-sm opacity-80">
+                  <div className="flex items-center gap-1">
+                    <Bed size={14} />
+                    <span>{bedrooms === 0 ? "Studio" : `${bedrooms} Bed`}</span>
+                  </div>
+                  <span>•</span>
+                  <div className="flex items-center gap-1">
+                    <Maximize2 size={14} />
+                    <span>{size}</span>
+                  </div>
+                </div>
+                <div className="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full">
+                  <span className="font-semibold">{price}</span>
+                  <span className="text-sm opacity-80">/mo</span>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Price */}
-          <p className="text-lg font-medium text-foreground pt-1">
-            {price}<span className="text-sm text-muted-foreground font-normal">/month</span>
-          </p>
         </div>
       </CardWrapper>
     </motion.article>

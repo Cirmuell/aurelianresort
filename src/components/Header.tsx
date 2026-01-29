@@ -52,7 +52,11 @@ const Header = () => {
         const element = document.querySelector(href.replace("/", ""));
         element?.scrollIntoView({ behavior: "smooth" });
       } else {
-        navigate(href);
+        navigate("/");
+        setTimeout(() => {
+          const element = document.querySelector(href.replace("/", ""));
+          element?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
       }
     } else {
       navigate(href);
@@ -182,6 +186,18 @@ const Header = () => {
                 className="text-lg font-medium text-foreground py-2 text-left"
               >
                 Dashboard
+              </motion.button>
+              <motion.button
+                initial={{ x: -20, opacity: 0 }}
+                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                transition={{ delay: 0.35 }}
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate("/dashboard");
+                }}
+                className="text-lg font-medium text-foreground py-2 text-left"
+              >
+                Favorites
               </motion.button>
               <motion.button
                 initial={{ x: -20, opacity: 0 }}
