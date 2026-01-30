@@ -120,6 +120,7 @@ export type Database = {
           created_at: string
           full_name: string | null
           id: string
+          is_admin: boolean | null
           phone: string | null
           preferred_bedrooms: number[] | null
           preferred_locations: string[] | null
@@ -133,6 +134,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          is_admin?: boolean | null
           phone?: string | null
           preferred_bedrooms?: number[] | null
           preferred_locations?: string[] | null
@@ -146,6 +148,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          is_admin?: boolean | null
           phone?: string | null
           preferred_bedrooms?: number[] | null
           preferred_locations?: string[] | null
