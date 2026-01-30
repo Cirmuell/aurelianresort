@@ -303,9 +303,13 @@ const Auth = () => {
       </div>
 
       {/* Right Side - Image */}
-      <div className="hidden lg:block lg:flex-1 relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-primary/20" />
-        <div className="absolute inset-0 bg-[url('/placeholder.svg')] bg-cover bg-center opacity-50" />
+      <div className="hidden lg:block lg:flex-1 relative overflow-hidden">
+        <img 
+          src="https://mituedbfooabuyaciyew.supabase.co/storage/v1/object/public/apartment-images/skyline-loft.jpg" 
+          alt="Luxury apartment"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/40 to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center p-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
