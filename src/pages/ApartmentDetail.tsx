@@ -9,13 +9,13 @@ import {
   Heart,
   Share2,
   ChevronLeft,
-  ChevronRight,
   Check,
 } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BookingForm from "@/components/apartments/BookingForm";
+import ImageGallery from "@/components/apartments/ImageGallery";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
@@ -42,7 +42,6 @@ const ApartmentDetail = () => {
   const navigate = useNavigate();
   const [apartment, setApartment] = useState<Apartment | null>(null);
   const [loading, setLoading] = useState(true);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
   const [user, setUser] = useState<any>(null);
 
@@ -219,61 +218,16 @@ const ApartmentDetail = () => {
             Back to Apartments
           </Button>
 
-          {/* Image Gallery */}
+          {/* Image Gallery with Carousel */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative aspect-[16/9] lg:aspect-[21/9] rounded-2xl overflow-hidden mb-8"
+            className="relative mb-8"
           >
-            <img
-              src={images[currentImageIndex]}
-              alt={apartment.title}
-              className="w-full h-full object-cover"
-            />
-
-            {/* Image Navigation */}
-            {images.length > 1 && (
-              <>
-                <button
-                  onClick={() =>
-                    setCurrentImageIndex((prev) =>
-                      prev === 0 ? images.length - 1 : prev - 1
-                    )
-                  }
-                  className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-background/80 rounded-full hover:bg-background transition-colors"
-                >
-                  <ChevronLeft size={24} />
-                </button>
-                <button
-                  onClick={() =>
-                    setCurrentImageIndex((prev) =>
-                      prev === images.length - 1 ? 0 : prev + 1
-                    )
-                  }
-                  className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-background/80 rounded-full hover:bg-background transition-colors"
-                >
-                  <ChevronRight size={24} />
-                </button>
-
-                {/* Dots */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                  {images.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setCurrentImageIndex(i)}
-                      className={`w-2 h-2 rounded-full transition-all ${
-                        i === currentImageIndex
-                          ? "bg-background w-6"
-                          : "bg-background/50"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-
-            {/* Action Buttons */}
-            <div className="absolute top-4 right-4 flex gap-2">
+            <ImageGallery images={images} title={apartment.title} />
+            
+            {/* Action Buttons - Floating */}
+            <div className="absolute top-4 right-4 flex gap-2 z-10">
               <Button
                 variant="secondary"
                 size="icon"

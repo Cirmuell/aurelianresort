@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -6,53 +6,24 @@ import {
   Users,
   Calendar,
   MessageSquare,
-  TrendingUp,
-  Plus,
-  Settings,
   Home,
   BarChart3,
   LogOut,
+  ShieldX,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ApartmentsManager from "@/components/admin/ApartmentsManager";
 import ViewingRequestsManager from "@/components/admin/ViewingRequestsManager";
 import UsersManager from "@/components/admin/UsersManager";
 import TestimonialsManager from "@/components/admin/TestimonialsManager";
 import AdminStats from "@/components/admin/AdminStats";
+import { useAdminCheck } from "@/hooks/useAdminCheck";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const [user, setUser] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const { isAdmin, loading, user } = useAdminCheck();
   const [activeTab, setActiveTab] = useState("overview");
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.user) {
-        navigate("/auth");
-        return;
-      }
-      setUser(session.user);
-      setLoading(false);
-    };
-
-    checkAuth();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        if (!session?.user) {
-          navigate("/auth");
-        } else {
-          setUser(session.user);
-        }
-      }
-    );
-
-    return () => subscription.unsubscribe();
-  }, [navigate]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -63,6 +34,38 @@ const AdminDashboard = () => {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  // Redirect if not authenticated
+  if (!user) {
+    navigate("/auth");
+    return null;
+  }
+
+  // Show access denied if not admin
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center space-y-4 p-8">
+          <ShieldX className="w-16 h-16 mx-auto text-destructive" />
+          <h1 className="font-serif text-2xl font-medium text-foreground">Access Denied</h1>
+          <p className="text-muted-foreground max-w-md">
+            You don't have administrator privileges to access this dashboard.
+            Please contact an administrator if you believe this is an error.
+          </p>
+          <div className="flex gap-4 justify-center pt-4">
+            <Button variant="outline" onClick={() => navigate("/")}>
+              <Home size={18} className="mr-2" />
+              Back to Home
+            </Button>
+            <Button variant="ghost" onClick={handleSignOut}>
+              <LogOut size={18} className="mr-2" />
+              Sign Out
+            </Button>
+          </div>
+        </div>
       </div>
     );
   }
