@@ -38,17 +38,23 @@ export const useAdminCheck = () => {
       async (event, session) => {
         if (session?.user) {
           setUser(session.user);
-          const { data: roleData } = await supabase
-            .from("user_roles")
-            .select("role")
-            .eq("user_id", session.user.id)
-            .eq("role", "admin")
-            .maybeSingle();
-          setIsAdmin(!!roleData);
+          try {
+            const { data: roleData } = await supabase
+              .from("user_roles")
+              .select("role")
+              .eq("user_id", session.user.id)
+              .eq("role", "admin")
+              .maybeSingle();
+            setIsAdmin(!!roleData);
+          } catch (error) {
+            console.error("Error checking admin role:", error);
+            setIsAdmin(false);
+          }
         } else {
           setUser(null);
           setIsAdmin(false);
         }
+        setLoading(false);
       }
     );
 
