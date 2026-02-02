@@ -46,6 +46,27 @@ const ViewingRequestsManager = () => {
 
   useEffect(() => {
     fetchRequests();
+
+    // Set up realtime subscription
+    const channel = supabase
+      .channel("viewing-requests-changes")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "viewing_requests",
+        },
+        () => {
+          // Refetch to get the joined apartment data
+          fetchRequests();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   const fetchRequests = async () => {
@@ -58,6 +79,7 @@ const ViewingRequestsManager = () => {
       .order("created_at", { ascending: false });
 
     if (error) {
+      console.error("Fetch error:", error);
       toast({ title: "Error", description: "Failed to fetch requests", variant: "destructive" });
     } else {
       setRequests(data || []);
