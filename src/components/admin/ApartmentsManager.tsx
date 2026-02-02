@@ -33,7 +33,6 @@ import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
-import ImageUploader from "./ImageUploader";
 
 interface Apartment {
   id: string;
@@ -57,7 +56,6 @@ const ApartmentsManager = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingApartment, setEditingApartment] = useState<Apartment | null>(null);
-  const [formImages, setFormImages] = useState<string[]>([]);
   const [formData, setFormData] = useState({
     title: "",
     slug: "",
@@ -105,7 +103,6 @@ const ApartmentsManager = () => {
       featured: formData.featured,
       description: formData.description,
       amenities: formData.amenities.split(",").map((a) => a.trim()).filter(Boolean),
-      images: formImages,
     };
 
     if (editingApartment) {
@@ -150,7 +147,6 @@ const ApartmentsManager = () => {
       description: apartment.description || "",
       amenities: apartment.amenities?.join(", ") || "",
     });
-    setFormImages(apartment.images || []);
     setIsDialogOpen(true);
   };
 
@@ -178,7 +174,6 @@ const ApartmentsManager = () => {
 
   const resetForm = () => {
     setEditingApartment(null);
-    setFormImages([]);
     setFormData({
       title: "",
       slug: "",
@@ -307,14 +302,6 @@ const ApartmentsManager = () => {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   rows={3}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Images</Label>
-                <ImageUploader
-                  images={formImages}
-                  onImagesChange={setFormImages}
-                  maxImages={10}
                 />
               </div>
               <div className="flex gap-6">
