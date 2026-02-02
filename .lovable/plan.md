@@ -1,51 +1,84 @@
 
-# Fix Admin Dashboard Loading Issue
 
-## Problem Analysis
-The admin page keeps loading indefinitely due to two issues:
-1. **Missing loading state update**: The `useAdminCheck` hook never sets `loading` to `false` in the `onAuthStateChange` callback, causing an infinite loading spinner
-2. **Race condition**: Auth state changes can fire before the initial check completes, causing state management issues
+# Fix Admin Dashboard Loading Issue - Root Cause Analysis
+
+## Problem Identified
+
+The continuous loading issue is caused by a **race condition** between the initial session check and the async session restoration from localStorage.
+
+### How the bug manifests:
+
+1. User navigates to `/admin` page
+2. `useAdminCheck` hook runs with `loading = true`
+3. `checkAdminStatus()` is called immediately
+4. `supabase.auth.getSession()` returns `null` because the session hasn't been restored from localStorage yet
+5. Since `session?.user` is `null`, the code sets `loading = false` and returns early
+6. AdminDashboard sees `loading = false` and `user = null`, so it redirects to `/auth`
+7. Meanwhile, `onAuthStateChange` fires with the actual session, but the redirect has already happened
+
+### Why the previous fix didn't work:
+
+The previous fix added `setLoading(false)` to `onAuthStateChange`, but the real issue is that `checkAdminStatus()` sets `loading = false` too early when `getSession()` returns `null` before the session is restored.
 
 ## Solution
 
-### Step 1: Fix the useAdminCheck Hook
-Update `src/hooks/useAdminCheck.ts` to properly handle loading state in all scenarios:
+Restructure the `useAdminCheck` hook to properly handle the async nature of session restoration:
+
+### Option 1: Wait for `onAuthStateChange` only (Recommended)
+
+Instead of calling `getSession()` on mount, rely solely on the `onAuthStateChange` callback which fires with the `INITIAL_SESSION` event when the session is properly restored.
 
 ```text
-Changes:
-- Add setLoading(false) after the role check in onAuthStateChange
-- Set loading to true before starting role check in onAuthStateChange
-- Add proper error handling to prevent stuck loading states
+Changes to src/hooks/useAdminCheck.ts:
+1. Remove the separate checkAdminStatus() function
+2. Handle all session logic in onAuthStateChange callback
+3. The INITIAL_SESSION event guarantees the session is properly loaded
 ```
 
-### Step 2: Fix First-User Admin Assignment Trigger
-Update the `handle_new_user` database function to use `ON CONFLICT DO NOTHING` to prevent duplicate key errors when the admin role already exists.
+### Option 2: Use getSession() with retry logic
 
----
+Wait for the session to be available by checking if the auth state has been initialized.
 
-## Technical Details
+## Implementation Details
 
-### useAdminCheck Hook Fix
-The hook currently only sets loading to false in the initial `checkAdminStatus()` function. The `onAuthStateChange` callback can fire on token refresh or other auth events, but it never updates the loading state. This means:
+### Updated useAdminCheck.ts
 
-1. Page loads, `loading = true`
-2. Initial `checkAdminStatus()` runs and sets `loading = false`  
-3. An auth event fires (token refresh, etc.)
-4. `onAuthStateChange` runs but doesn't set loading state
-5. If timing is wrong, loading can remain `true` forever
+The hook will be restructured to:
 
-The fix adds `setLoading(false)` at the end of the `onAuthStateChange` handler.
+1. Start with `loading = true`
+2. Set up `onAuthStateChange` listener
+3. When the listener fires (including `INITIAL_SESSION` event):
+   - Set the user state
+   - If user exists, query `user_roles` for admin role
+   - Set `isAdmin` based on the query result
+   - Set `loading = false` after the check completes
+4. Handle errors gracefully to prevent stuck loading states
 
-### Database Trigger Fix
-The `handle_new_user` function needs `ON CONFLICT (user_id, role) DO NOTHING` on the INSERT to user_roles to handle cases where the role already exists (e.g., from manual assignment or re-runs).
+### Key Changes
 
----
+```text
+- Remove checkAdminStatus() function that runs on mount
+- Move all logic to onAuthStateChange callback
+- The INITIAL_SESSION event fires on page load with the restored session
+- This ensures we never check roles before the session is available
+```
 
-## Files Changed
-1. `src/hooks/useAdminCheck.ts` - Add loading state management to auth state change handler
-2. Database migration - Update `handle_new_user` function with conflict handling
+## Files to Modify
 
-## Expected Result
-- Admin dashboard loads correctly for authenticated admin users
-- First signup automatically gets admin role without duplicate key errors
-- Subsequent signups get the "user" role by default
+1. **src/hooks/useAdminCheck.ts** - Restructure to use only `onAuthStateChange` for session handling
+
+## Expected Behavior After Fix
+
+1. User navigates to `/admin`
+2. Page shows loading spinner
+3. `onAuthStateChange` fires with `INITIAL_SESSION` event and the restored session
+4. Hook queries `user_roles` table to check admin status
+5. Loading spinner disappears
+6. Dashboard displays correctly for admin users
+
+## Technical Notes
+
+- The Supabase `onAuthStateChange` listener fires with `INITIAL_SESSION` as the first event when the session is restored from localStorage
+- This is more reliable than `getSession()` which may return `null` if called before the session is restored
+- The auth state listener is guaranteed to fire at least once on component mount
+
