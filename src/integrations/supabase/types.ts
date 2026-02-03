@@ -112,6 +112,109 @@ export type Database = {
           },
         ]
       }
+      interactions: {
+        Row: {
+          content: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          lead_id: string
+          outcome: string | null
+          subject: string | null
+          type: Database["public"]["Enums"]["interaction_type"]
+        }
+        Insert: {
+          content?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lead_id: string
+          outcome?: string | null
+          subject?: string | null
+          type: Database["public"]["Enums"]["interaction_type"]
+        }
+        Update: {
+          content?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lead_id?: string
+          outcome?: string | null
+          subject?: string | null
+          type?: Database["public"]["Enums"]["interaction_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "interactions_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          assigned_to: string | null
+          budget_max: number | null
+          budget_min: number | null
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          interested_in: string | null
+          notes: string | null
+          phone: string | null
+          preferred_bedrooms: number | null
+          preferred_location: string | null
+          source: string | null
+          status: Database["public"]["Enums"]["lead_status"]
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          budget_max?: number | null
+          budget_min?: number | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          interested_in?: string | null
+          notes?: string | null
+          phone?: string | null
+          preferred_bedrooms?: number | null
+          preferred_location?: string | null
+          source?: string | null
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          budget_max?: number | null
+          budget_min?: number | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          interested_in?: string | null
+          notes?: string | null
+          phone?: string | null
+          preferred_bedrooms?: number | null
+          preferred_location?: string | null
+          source?: string | null
+          status?: Database["public"]["Enums"]["lead_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_interested_in_fkey"
+            columns: ["interested_in"]
+            isOneToOne: false
+            referencedRelation: "apartments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -156,6 +259,59 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      tasks: {
+        Row: {
+          assigned_to: string | null
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          lead_id: string | null
+          priority: Database["public"]["Enums"]["task_priority"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          lead_id?: string | null
+          priority?: Database["public"]["Enums"]["task_priority"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          lead_id?: string | null
+          priority?: Database["public"]["Enums"]["task_priority"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tasks_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       testimonials: {
         Row: {
@@ -282,6 +438,23 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
+      interaction_type:
+        | "call"
+        | "email"
+        | "meeting"
+        | "viewing"
+        | "note"
+        | "sms"
+      lead_status:
+        | "new"
+        | "contacted"
+        | "viewing_scheduled"
+        | "viewing_completed"
+        | "application_submitted"
+        | "approved"
+        | "moved_in"
+        | "lost"
+      task_priority: "low" | "medium" | "high" | "urgent"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -410,6 +583,18 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
+      interaction_type: ["call", "email", "meeting", "viewing", "note", "sms"],
+      lead_status: [
+        "new",
+        "contacted",
+        "viewing_scheduled",
+        "viewing_completed",
+        "application_submitted",
+        "approved",
+        "moved_in",
+        "lost",
+      ],
+      task_priority: ["low", "medium", "high", "urgent"],
     },
   },
 } as const
