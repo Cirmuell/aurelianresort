@@ -6,21 +6,27 @@ import {
   Users,
   Calendar,
   MessageSquare,
-  TrendingUp,
-  Plus,
-  Settings,
   Home,
   BarChart3,
   LogOut,
+  UserPlus,
+  GitBranch,
+  MessageCircle,
+  CheckSquare,
+  Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ApartmentsManager from "@/components/admin/ApartmentsManager";
 import ViewingRequestsManager from "@/components/admin/ViewingRequestsManager";
 import UsersManager from "@/components/admin/UsersManager";
 import TestimonialsManager from "@/components/admin/TestimonialsManager";
 import AdminStats from "@/components/admin/AdminStats";
+import CRMDashboard from "@/components/admin/crm/CRMDashboard";
+import LeadsManager from "@/components/admin/crm/LeadsManager";
+import PipelineView from "@/components/admin/crm/PipelineView";
+import InteractionsManager from "@/components/admin/crm/InteractionsManager";
+import TasksManager from "@/components/admin/crm/TasksManager";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -75,6 +81,14 @@ const AdminDashboard = () => {
     { id: "testimonials", label: "Testimonials", icon: MessageSquare },
   ];
 
+  const crmMenuItems = [
+    { id: "crm-dashboard", label: "CRM Dashboard", icon: Briefcase },
+    { id: "crm-leads", label: "Leads", icon: UserPlus },
+    { id: "crm-pipeline", label: "Pipeline", icon: GitBranch },
+    { id: "crm-interactions", label: "Interactions", icon: MessageCircle },
+    { id: "crm-tasks", label: "Tasks", icon: CheckSquare },
+  ];
+
   return (
     <div className="min-h-screen bg-background flex">
       {/* Sidebar */}
@@ -84,7 +98,11 @@ const AdminDashboard = () => {
           <p className="text-xs text-muted-foreground mt-1">Property Management</p>
         </div>
 
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          {/* Property Management Section */}
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2">
+            Property Management
+          </p>
           {menuItems.map((item) => (
             <button
               key={item.id}
@@ -99,6 +117,27 @@ const AdminDashboard = () => {
               {item.label}
             </button>
           ))}
+
+          {/* CRM Section */}
+          <div className="pt-4">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-4 py-2">
+              CRM
+            </p>
+            {crmMenuItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  activeTab === item.id
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                }`}
+              >
+                <item.icon size={18} />
+                {item.label}
+              </button>
+            ))}
+          </div>
         </nav>
 
         <div className="p-4 border-t border-border space-y-2">
@@ -136,10 +175,30 @@ const AdminDashboard = () => {
           </div>
         </header>
 
-        {/* Mobile Tabs */}
+        {/* Mobile Tabs - Property Management */}
         <div className="lg:hidden overflow-x-auto border-b border-border bg-card">
           <div className="flex p-2 gap-1 min-w-max">
             {menuItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveTab(item.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  activeTab === item.id
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground"
+                }`}
+              >
+                <item.icon size={16} />
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile Tabs - CRM */}
+        <div className="lg:hidden overflow-x-auto border-b border-border bg-muted/50">
+          <div className="flex p-2 gap-1 min-w-max">
+            {crmMenuItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
@@ -164,11 +223,19 @@ const AdminDashboard = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
+            {/* Property Management */}
             {activeTab === "overview" && <AdminStats />}
             {activeTab === "apartments" && <ApartmentsManager />}
             {activeTab === "requests" && <ViewingRequestsManager />}
             {activeTab === "users" && <UsersManager />}
             {activeTab === "testimonials" && <TestimonialsManager />}
+            
+            {/* CRM */}
+            {activeTab === "crm-dashboard" && <CRMDashboard />}
+            {activeTab === "crm-leads" && <LeadsManager />}
+            {activeTab === "crm-pipeline" && <PipelineView />}
+            {activeTab === "crm-interactions" && <InteractionsManager />}
+            {activeTab === "crm-tasks" && <TasksManager />}
           </motion.div>
         </div>
       </main>
