@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { MapPin, Maximize2, Bed, ArrowRight } from "lucide-react";
+import { Maximize2, Users, ArrowUpRight } from "lucide-react";
 
 interface ApartmentGridCardProps {
   apartment: {
@@ -29,78 +29,68 @@ const ApartmentGridCard = ({ apartment, index }: ApartmentGridCardProps) => {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{
-        duration: 0.6,
+        duration: 0.8,
         delay: index * 0.1,
-        ease: [0.4, 0, 0.2, 1],
+        ease: [0.25, 0.1, 0.25, 1],
       }}
     >
       <Link to={`/apartments/${apartment.slug}`} className="group block">
-        {/* Card Container */}
-        <div className="relative bg-card border border-border rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-foreground/5 transition-all duration-500">
-          {/* Image Container */}
-          <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-            <img
-              src={image}
-              alt={apartment.title}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-            />
+        {/* Image Container */}
+        <div className="relative aspect-[3/4] overflow-hidden mb-6">
+          <img
+            src={image}
+            alt={apartment.title}
+            className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+          />
 
-            {/* Price Badge */}
-            <div className="absolute top-4 left-4 px-4 py-2 bg-background/90 backdrop-blur-sm rounded-full shadow-lg">
-              <p className="text-sm font-semibold text-foreground">
-                {formatPrice(apartment.price_monthly)}
-                <span className="text-xs font-normal text-muted-foreground">/mo</span>
-              </p>
-            </div>
+          {/* Overlay on hover */}
+          <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500" />
 
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          {/* View button */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            className="absolute top-6 right-6 w-12 h-12 bg-background/90 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300"
+          >
+            <ArrowUpRight size={18} className="text-foreground" />
+          </motion.div>
 
-            {/* Hover CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileHover={{ opacity: 1, y: 0 }}
-              className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300"
-            >
-              <div className="flex items-center justify-between text-white">
-                <span className="font-medium">View Details</span>
-                <ArrowRight size={20} />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Content */}
-          <div className="p-5 space-y-3">
-            {/* Location */}
-            <div className="flex items-center gap-1.5 text-accent">
-              <MapPin size={14} />
-              <span className="text-sm font-medium">{apartment.location}</span>
-            </div>
-
-            {/* Title */}
-            <h3 className="font-serif text-xl lg:text-2xl font-medium text-foreground group-hover:text-accent transition-colors line-clamp-1">
-              {apartment.title}
-            </h3>
-
-            {/* Features */}
-            <div className="flex items-center gap-4 pt-2 border-t border-border">
-              <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Bed size={16} className="text-foreground/50" />
-                <span>
-                  {apartment.bedrooms === 0 ? "Studio" : `${apartment.bedrooms} Bed`}
+          {/* Price badge */}
+          <div className="absolute bottom-6 left-6 right-6">
+            <div className="backdrop-blur-xl bg-background/80 px-5 py-3 flex items-center justify-between">
+              <span className="text-xs uppercase tracking-luxury text-muted-foreground">
+                From
+              </span>
+              <div className="flex items-baseline gap-1">
+                <span className="font-serif text-xl font-light text-foreground">
+                  {formatPrice(apartment.price_monthly)}
                 </span>
+                <span className="text-xs text-muted-foreground">/night</span>
               </div>
-              {apartment.size_sqft && (
-                <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <Maximize2 size={16} className="text-foreground/50" />
-                  <span>{apartment.size_sqft.toLocaleString()} sq ft</span>
-                </div>
-              )}
             </div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="space-y-3">
+          <h3 className="font-serif text-2xl font-light text-foreground group-hover:text-accent transition-colors duration-300">
+            {apartment.title}
+          </h3>
+          
+          <div className="flex items-center gap-6 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Users size={14} className="text-accent" />
+              <span>{apartment.bedrooms === 0 ? "Studio" : `${apartment.bedrooms} Guests`}</span>
+            </div>
+            {apartment.size_sqft && (
+              <div className="flex items-center gap-2">
+                <Maximize2 size={14} className="text-accent" />
+                <span>{apartment.size_sqft.toLocaleString()} sq ft</span>
+              </div>
+            )}
           </div>
         </div>
       </Link>

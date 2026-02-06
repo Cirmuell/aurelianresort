@@ -3,19 +3,15 @@ import { useNavigate } from "react-router-dom";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import FeaturedApartments from "@/components/FeaturedApartments";
+import FeaturedRooms from "@/components/FeaturedRooms";
 import Testimonials from "@/components/Testimonials";
 import About from "@/components/About";
+import Amenities from "@/components/Amenities";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import SearchBar, { type SearchFiltersState } from "@/components/search/SearchBar";
 import { supabase } from "@/integrations/supabase/client";
-import { motion } from "framer-motion";
 
-// Images
-import aboutImage from "@/assets/about-apartment.jpg";
-
-interface Apartment {
+interface Room {
   id: string;
   title: string;
   slug: string;
@@ -24,53 +20,48 @@ interface Apartment {
   size_sqft: number | null;
   price_monthly: number;
   images: string[] | null;
+  description: string | null;
 }
 
 const Index = () => {
   const navigate = useNavigate();
-  const [featuredApartments, setFeaturedApartments] = useState<Apartment[]>([]);
+  const [featuredRooms, setFeaturedRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchFeaturedApartments = async () => {
+    const fetchFeaturedRooms = async () => {
       const { data, error } = await supabase
         .from("apartments")
-        .select("id, title, slug, location, bedrooms, size_sqft, price_monthly, images")
+        .select("id, title, slug, location, bedrooms, size_sqft, price_monthly, images, description")
         .eq("featured", true)
         .eq("available", true)
         .limit(3);
 
       if (error) {
-        console.error("Error fetching apartments:", error);
+        console.error("Error fetching rooms:", error);
       } else {
-        setFeaturedApartments(data || []);
+        setFeaturedRooms(data || []);
       }
       setLoading(false);
     };
 
-    fetchFeaturedApartments();
+    fetchFeaturedRooms();
   }, []);
 
-  const handleSearch = (filters: SearchFiltersState) => {
-    const params = new URLSearchParams();
-    if (filters.query) params.set("q", filters.query);
-    if (filters.location) params.set("location", filters.location);
-    navigate(`/apartments?${params.toString()}`);
-  };
-
-  // Transform data for FeaturedApartments component
-  const apartmentsForDisplay = featuredApartments.map((apt) => ({
-    image: apt.images?.[0] || "/placeholder.svg",
-    title: apt.title,
-    location: apt.location,
-    bedrooms: apt.bedrooms,
-    size: apt.size_sqft ? `${apt.size_sqft.toLocaleString()} sq ft` : "N/A",
+  // Transform data for FeaturedRooms component
+  const roomsForDisplay = featuredRooms.map((room) => ({
+    image: room.images?.[0] || "/placeholder.svg",
+    title: room.title,
+    location: room.location,
+    bedrooms: room.bedrooms,
+    size: room.size_sqft ? `${room.size_sqft.toLocaleString()} sq ft` : "N/A",
     price: new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: "USD",
       maximumFractionDigits: 0,
-    }).format(apt.price_monthly),
-    slug: apt.slug,
+    }).format(room.price_monthly),
+    slug: room.slug,
+    description: room.description || "",
   }));
 
   return (
@@ -79,46 +70,24 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <About />
         
-        {/* Search Section */}
-        <section className="py-12 lg:py-20 bg-background relative z-30">
-          <div className="container mx-auto px-4 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="max-w-4xl mx-auto"
-            >
-              <div className="text-center mb-8">
-                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-foreground mb-3">
-                  Find Your Perfect Home
-                </h2>
-                <p className="text-muted-foreground">
-                  Search through our curated collection of premium apartments
-                </p>
-              </div>
-              <SearchBar onSearch={handleSearch} />
-            </motion.div>
-          </div>
-        </section>
-
         {loading ? (
-          <section className="py-16 lg:py-32 bg-background">
+          <section className="py-24 lg:py-40 bg-secondary/30">
             <div className="container mx-auto px-4 lg:px-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="aspect-[4/5] bg-muted rounded-2xl animate-pulse" />
+                  <div key={i} className="aspect-[3/4] bg-muted animate-pulse" />
                 ))}
               </div>
             </div>
           </section>
         ) : (
-          <FeaturedApartments apartments={apartmentsForDisplay} />
+          <FeaturedRooms rooms={roomsForDisplay} />
         )}
         
+        <Amenities />
         <Testimonials />
-        <About aboutImage={aboutImage} />
         <Contact />
       </main>
       <Footer />

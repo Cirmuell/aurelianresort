@@ -3,13 +3,17 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   MapPin,
-  Bed,
+  Users,
   Bath,
   Maximize2,
   Heart,
   Share2,
   ChevronLeft,
   Check,
+  Wifi,
+  Car,
+  Utensils,
+  Waves,
 } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
@@ -20,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
-interface Apartment {
+interface Room {
   id: string;
   title: string;
   slug: string;
@@ -40,13 +44,13 @@ interface Apartment {
 const ApartmentDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [apartment, setApartment] = useState<Apartment | null>(null);
+  const [room, setRoom] = useState<Room | null>(null);
   const [loading, setLoading] = useState(true);
   const [isFavorite, setIsFavorite] = useState(false);
   const [user, setUser] = useState<any>(null);
 
   useEffect(() => {
-    const fetchApartment = async () => {
+    const fetchRoom = async () => {
       const { data, error } = await supabase
         .from("apartments")
         .select("*")
@@ -54,7 +58,7 @@ const ApartmentDetail = () => {
         .maybeSingle();
 
       if (error) {
-        console.error("Error fetching apartment:", error);
+        console.error("Error fetching room:", error);
         navigate("/apartments");
         return;
       }
@@ -64,11 +68,11 @@ const ApartmentDetail = () => {
         return;
       }
 
-      setApartment(data);
+      setRoom(data);
       setLoading(false);
     };
 
-    fetchApartment();
+    fetchRoom();
   }, [slug, navigate]);
 
   useEffect(() => {
@@ -76,12 +80,12 @@ const ApartmentDetail = () => {
       const { data: { session } } = await supabase.auth.getSession();
       setUser(session?.user || null);
 
-      if (session?.user && apartment) {
+      if (session?.user && room) {
         const { data } = await supabase
           .from("favorites")
           .select("id")
           .eq("user_id", session.user.id)
-          .eq("apartment_id", apartment.id)
+          .eq("apartment_id", room.id)
           .maybeSingle();
 
         setIsFavorite(!!data);
@@ -97,26 +101,26 @@ const ApartmentDetail = () => {
     );
 
     return () => subscription.unsubscribe();
-  }, [apartment]);
+  }, [room]);
 
   const toggleFavorite = async () => {
     if (!user) {
       toast({
         title: "Sign in required",
-        description: "Please sign in to save apartments to your favorites.",
+        description: "Please sign in to save rooms to your favorites.",
       });
       navigate("/auth");
       return;
     }
 
-    if (!apartment) return;
+    if (!room) return;
 
     if (isFavorite) {
       const { error } = await supabase
         .from("favorites")
         .delete()
         .eq("user_id", user.id)
-        .eq("apartment_id", apartment.id);
+        .eq("apartment_id", room.id);
 
       if (error) {
         toast({
@@ -130,12 +134,12 @@ const ApartmentDetail = () => {
       setIsFavorite(false);
       toast({
         title: "Removed from favorites",
-        description: `${apartment.title} has been removed from your favorites.`,
+        description: `${room.title} has been removed from your favorites.`,
       });
     } else {
       const { error } = await supabase.from("favorites").insert({
         user_id: user.id,
-        apartment_id: apartment.id,
+        apartment_id: room.id,
       });
 
       if (error) {
@@ -150,7 +154,7 @@ const ApartmentDetail = () => {
       setIsFavorite(true);
       toast({
         title: "Added to favorites",
-        description: `${apartment.title} has been saved to your favorites.`,
+        description: `${room.title} has been saved to your favorites.`,
       });
     }
   };
@@ -158,14 +162,14 @@ const ApartmentDetail = () => {
   const handleShare = async () => {
     if (navigator.share) {
       await navigator.share({
-        title: apartment?.title,
+        title: room?.title,
         url: window.location.href,
       });
     } else {
       await navigator.clipboard.writeText(window.location.href);
       toast({
         title: "Link copied",
-        description: "Apartment link copied to clipboard.",
+        description: "Room link copied to clipboard.",
       });
     }
   };
@@ -182,12 +186,12 @@ const ApartmentDetail = () => {
     return (
       <div className="min-h-screen bg-background">
         <Header />
-        <main className="pt-24 pb-16">
+        <main className="pt-32 pb-24">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="animate-pulse space-y-8">
-              <div className="aspect-[16/9] bg-muted rounded-2xl" />
-              <div className="h-8 bg-muted rounded w-1/2" />
-              <div className="h-4 bg-muted rounded w-1/3" />
+              <div className="aspect-[16/9] bg-muted" />
+              <div className="h-8 bg-muted w-1/2" />
+              <div className="h-4 bg-muted w-1/3" />
             </div>
           </div>
         </main>
@@ -195,43 +199,50 @@ const ApartmentDetail = () => {
     );
   }
 
-  if (!apartment) return null;
+  if (!room) return null;
 
-  const images = apartment.images?.length
-    ? apartment.images
+  const images = room.images?.length
+    ? room.images
     : ["/placeholder.svg"];
+
+  const defaultAmenities = [
+    { icon: Wifi, label: "High-Speed WiFi" },
+    { icon: Car, label: "Valet Parking" },
+    { icon: Utensils, label: "In-Room Dining" },
+    { icon: Waves, label: "Pool Access" },
+  ];
 
   return (
     <div className="min-h-screen bg-background">
       <CustomCursor />
       <Header />
 
-      <main className="pt-24 pb-16">
+      <main className="pt-32 pb-24">
         <div className="container mx-auto px-4 lg:px-8">
           {/* Back Button */}
           <Button
             variant="ghost"
             onClick={() => navigate("/apartments")}
-            className="mb-6 -ml-2"
+            className="mb-8 -ml-2 text-muted-foreground hover:text-foreground"
           >
-            <ChevronLeft size={20} className="mr-1" />
-            Back to Apartments
+            <ChevronLeft size={18} className="mr-1" />
+            <span className="text-xs uppercase tracking-luxury">Back to Rooms</span>
           </Button>
 
           {/* Image Gallery */}
-          <div className="relative mb-8">
-            <ImageGallery images={images} title={apartment.title} />
+          <div className="relative mb-12">
+            <ImageGallery images={images} title={room.title} />
             
             {/* Action Buttons */}
-            <div className="absolute top-4 right-4 flex gap-2 z-10">
+            <div className="absolute top-6 right-6 flex gap-3 z-10">
               <Button
                 variant="secondary"
                 size="icon"
                 onClick={toggleFavorite}
-                className="rounded-full bg-background/80 hover:bg-background"
+                className="w-12 h-12 bg-background/80 backdrop-blur-sm hover:bg-background border-0"
               >
                 <Heart
-                  size={20}
+                  size={18}
                   className={isFavorite ? "fill-destructive text-destructive" : ""}
                 />
               </Button>
@@ -239,52 +250,53 @@ const ApartmentDetail = () => {
                 variant="secondary"
                 size="icon"
                 onClick={handleShare}
-                className="rounded-full bg-background/80 hover:bg-background"
+                className="w-12 h-12 bg-background/80 backdrop-blur-sm hover:bg-background border-0"
               >
-                <Share2 size={20} />
+                <Share2 size={18} />
               </Button>
             </div>
           </div>
 
           {/* Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="lg:col-span-2 space-y-12">
               {/* Header */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <div className="flex items-center gap-2 text-muted-foreground mb-2">
-                  <MapPin size={16} />
-                  <span>{apartment.location}</span>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-px bg-accent" />
+                  <span className="text-xs uppercase tracking-luxury text-accent">
+                    {room.location}
+                  </span>
                 </div>
-                <h1 className="font-serif text-3xl lg:text-4xl font-medium text-foreground mb-4">
-                  {apartment.title}
+                
+                <h1 className="font-serif text-4xl lg:text-5xl font-light text-foreground mb-6">
+                  {room.title}
                 </h1>
-                <div className="flex flex-wrap gap-4 text-muted-foreground">
+                
+                <div className="flex flex-wrap gap-8 text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <Bed size={18} />
-                    <span>
-                      {apartment.bedrooms === 0
+                    <Users size={18} className="text-accent" />
+                    <span className="font-light">
+                      {room.bedrooms === 0
                         ? "Studio"
-                        : `${apartment.bedrooms} Bedroom${
-                            apartment.bedrooms > 1 ? "s" : ""
-                          }`}
+                        : `${room.bedrooms} Guest${room.bedrooms > 1 ? "s" : ""}`}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Bath size={18} />
-                    <span>
-                      {apartment.bathrooms} Bathroom
-                      {apartment.bathrooms > 1 ? "s" : ""}
+                    <Bath size={18} className="text-accent" />
+                    <span className="font-light">
+                      {room.bathrooms} Bathroom{room.bathrooms > 1 ? "s" : ""}
                     </span>
                   </div>
-                  {apartment.size_sqft && (
+                  {room.size_sqft && (
                     <div className="flex items-center gap-2">
-                      <Maximize2 size={18} />
-                      <span>{apartment.size_sqft.toLocaleString()} sq ft</span>
+                      <Maximize2 size={18} className="text-accent" />
+                      <span className="font-light">{room.size_sqft.toLocaleString()} sq ft</span>
                     </div>
                   )}
                 </div>
@@ -296,81 +308,82 @@ const ApartmentDetail = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                  About This Apartment
+                <h2 className="font-serif text-2xl font-light text-foreground mb-4">
+                  About This Suite
                 </h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  {apartment.description ||
-                    "Experience luxury living in this beautifully designed apartment. Perfect for those seeking a modern, comfortable home in one of the city's most desirable neighborhoods."}
+                <p className="text-muted-foreground font-light leading-relaxed">
+                  {room.description ||
+                    "Experience the pinnacle of luxury in this exquisitely designed suite. Featuring panoramic ocean views, premium amenities, and our signature attention to detail, this sanctuary offers an unparalleled retreat for the discerning traveler."}
                 </p>
               </motion.div>
 
-              {/* Amenities */}
-              {apartment.amenities && apartment.amenities.length > 0 && (
+              {/* Included Amenities */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+              >
+                <h2 className="font-serif text-2xl font-light text-foreground mb-6">
+                  Suite Amenities
+                </h2>
+                <div className="grid grid-cols-2 gap-6">
+                  {defaultAmenities.map((amenity) => (
+                    <div
+                      key={amenity.label}
+                      className="flex items-center gap-4 p-4 border border-border"
+                    >
+                      <amenity.icon size={20} className="text-accent" />
+                      <span className="font-light text-foreground">{amenity.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Additional Amenities */}
+              {room.amenities && room.amenities.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
+                  transition={{ delay: 0.4 }}
                 >
-                  <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                    Amenities
+                  <h2 className="font-serif text-2xl font-light text-foreground mb-6">
+                    Additional Features
                   </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {apartment.amenities.map((amenity) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {room.amenities.map((amenity) => (
                       <div
                         key={amenity}
-                        className="flex items-center gap-2 text-muted-foreground"
+                        className="flex items-center gap-3 text-muted-foreground"
                       >
                         <Check size={16} className="text-accent" />
-                        <span>{amenity}</span>
+                        <span className="font-light">{amenity}</span>
                       </div>
                     ))}
                   </div>
                 </motion.div>
               )}
 
-              {/* Neighborhood */}
-              {apartment.neighborhood && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                >
-                  <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                    The Neighborhood
-                  </h2>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Located in {apartment.neighborhood}, this apartment offers easy
-                    access to restaurants, shops, parks, and public transportation.
-                    The neighborhood is known for its vibrant community and excellent
-                    walkability.
-                  </p>
-                  {apartment.address && (
-                    <p className="text-sm text-muted-foreground mt-4">
-                      <MapPin size={14} className="inline mr-1" />
-                      {apartment.address}
-                    </p>
-                  )}
-                </motion.div>
-              )}
-
-              {/* Floor Plan */}
-              {apartment.floor_plan_url && (
+              {/* Location */}
+              {room.neighborhood && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
                 >
-                  <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                    Floor Plan
+                  <h2 className="font-serif text-2xl font-light text-foreground mb-4">
+                    Location
                   </h2>
-                  <div className="rounded-xl overflow-hidden border border-border">
-                    <img
-                      src={apartment.floor_plan_url}
-                      alt="Floor plan"
-                      className="w-full"
-                    />
-                  </div>
+                  <p className="text-muted-foreground font-light leading-relaxed">
+                    Situated in {room.neighborhood}, this suite offers breathtaking views
+                    and easy access to all resort amenities including our private beach,
+                    infinity pools, and award-winning restaurants.
+                  </p>
+                  {room.address && (
+                    <p className="flex items-center gap-2 text-sm text-muted-foreground mt-4">
+                      <MapPin size={14} className="text-accent" />
+                      {room.address}
+                    </p>
+                  )}
                 </motion.div>
               )}
             </div>
@@ -380,19 +393,20 @@ const ApartmentDetail = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="lg:sticky lg:top-24 h-fit"
+              className="lg:sticky lg:top-32 h-fit"
             >
-              <div className="bg-card border border-border rounded-2xl p-6 shadow-lg">
-                <div className="mb-6">
-                  <p className="text-3xl font-medium text-foreground">
-                    {formatPrice(apartment.price_monthly)}
-                    <span className="text-base font-normal text-muted-foreground">
-                      /month
-                    </span>
+              <div className="bg-card border border-border p-8">
+                <div className="text-center mb-8 pb-8 border-b border-border">
+                  <p className="text-xs uppercase tracking-luxury text-muted-foreground mb-2">
+                    From
                   </p>
+                  <p className="font-serif text-4xl font-light text-foreground">
+                    {formatPrice(room.price_monthly)}
+                  </p>
+                  <p className="text-sm text-muted-foreground font-light">per night</p>
                 </div>
 
-                <BookingForm apartmentId={apartment.id} apartmentTitle={apartment.title} />
+                <BookingForm apartmentId={room.id} apartmentTitle={room.title} />
               </div>
             </motion.div>
           </div>

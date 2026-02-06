@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 
+// Import hero image
+import heroHotel from "@/assets/hero-hotel.jpg";
+
 const emailSchema = z.string().email("Please enter a valid email address");
 const passwordSchema = z.string().min(6, "Password must be at least 6 characters");
 
@@ -143,7 +146,7 @@ const Auth = () => {
 
         toast({
           title: "Account created!",
-          description: "Welcome to Maison. You can now explore and save apartments.",
+          description: "Welcome to Aurelian. Check your email to verify your account.",
         });
       }
     } catch (error) {
@@ -158,49 +161,86 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex">
-      {/* Left Side - Form */}
-      <div className="flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-12">
-        <div className="sm:mx-auto sm:w-full sm:max-w-md">
+    <div className="min-h-screen bg-primary flex">
+      {/* Left Side - Image */}
+      <div className="hidden lg:block lg:flex-1 relative overflow-hidden">
+        <img 
+          src={heroHotel}
+          alt="Luxury hotel lobby"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/40 to-transparent" />
+        <div className="absolute inset-0 flex items-center p-16">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1 }}
+            className="max-w-lg"
+          >
+            <h2 className="font-serif text-5xl xl:text-6xl font-light text-primary-foreground mb-6 leading-tight">
+              Your Sanctuary
+              <br />
+              <span className="text-accent">Awaits</span>
+            </h2>
+            <p className="text-lg text-primary-foreground/70 font-light leading-relaxed">
+              Join our exclusive community to unlock personalized experiences,
+              member rates, and priority reservations.
+            </p>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Right Side - Form */}
+      <div className="flex-1 flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12 bg-background">
+        <div className="w-full max-w-md mx-auto">
           {/* Back Button */}
           <Button
             variant="ghost"
             onClick={() => navigate("/")}
-            className="mb-8 -ml-2"
+            className="mb-12 -ml-2 text-muted-foreground hover:text-foreground"
           >
-            <ArrowLeft size={20} className="mr-2" />
-            Back to Home
+            <ArrowLeft size={18} className="mr-2" />
+            <span className="text-xs uppercase tracking-luxury">Back to Home</span>
           </Button>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.6 }}
           >
-            <h1 className="font-serif text-3xl lg:text-4xl font-medium text-foreground mb-2">
-              {isLogin ? "Welcome Back" : "Create Account"}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-px bg-accent" />
+              <span className="text-xs uppercase tracking-luxury text-accent">
+                {isLogin ? "Welcome Back" : "Join Us"}
+              </span>
+            </div>
+            
+            <h1 className="font-serif text-4xl lg:text-5xl font-light text-foreground mb-4">
+              {isLogin ? "Sign In" : "Create Account"}
             </h1>
-            <p className="text-muted-foreground mb-8">
+            <p className="text-muted-foreground font-light mb-10">
               {isLogin
-                ? "Sign in to access your saved apartments and viewing requests."
-                : "Join us to save your favorite apartments and schedule viewings."}
+                ? "Access your reservations and exclusive member benefits."
+                : "Become a member to enjoy personalized experiences."}
             </p>
           </motion.div>
 
           <motion.form
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             onSubmit={handleSubmit}
             className="space-y-6"
           >
             {!isLogin && (
               <div className="space-y-2">
-                <Label htmlFor="fullName">Full Name</Label>
+                <Label htmlFor="fullName" className="text-xs uppercase tracking-luxury text-muted-foreground">
+                  Full Name
+                </Label>
                 <div className="relative">
                   <User
-                    size={20}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    size={18}
+                    className="absolute left-0 top-1/2 -translate-y-1/2 text-accent"
                   />
                   <Input
                     id="fullName"
@@ -210,7 +250,7 @@ const Auth = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, fullName: e.target.value })
                     }
-                    className="pl-10"
+                    className="pl-8 border-0 border-b border-border rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-accent font-light"
                   />
                 </div>
                 {errors.fullName && (
@@ -220,11 +260,13 @@ const Auth = () => {
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-xs uppercase tracking-luxury text-muted-foreground">
+                Email
+              </Label>
               <div className="relative">
                 <Mail
-                  size={20}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  size={18}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 text-accent"
                 />
                 <Input
                   id="email"
@@ -234,7 +276,7 @@ const Auth = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="pl-10"
+                  className="pl-8 border-0 border-b border-border rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-accent font-light"
                 />
               </div>
               {errors.email && (
@@ -243,11 +285,13 @@ const Auth = () => {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-xs uppercase tracking-luxury text-muted-foreground">
+                Password
+              </Label>
               <div className="relative">
                 <Lock
-                  size={20}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  size={18}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 text-accent"
                 />
                 <Input
                   id="password"
@@ -257,14 +301,14 @@ const Auth = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
-                  className="pl-10 pr-10"
+                  className="pl-8 pr-10 border-0 border-b border-border rounded-none bg-transparent focus-visible:ring-0 focus-visible:border-accent font-light"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 >
-                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
               {errors.password && (
@@ -274,7 +318,7 @@ const Auth = () => {
 
             <Button
               type="submit"
-              className="w-full rounded-full py-6"
+              className="w-full py-6 bg-accent text-accent-foreground hover:bg-accent/90 text-xs font-medium uppercase tracking-luxury rounded-none mt-8"
               disabled={loading}
             >
               {loading ? "Please wait..." : isLogin ? "Sign In" : "Create Account"}
@@ -284,8 +328,8 @@ const Auth = () => {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 text-center text-muted-foreground"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-8 text-center text-muted-foreground font-light"
           >
             {isLogin ? "Don't have an account? " : "Already have an account? "}
             <button
@@ -294,38 +338,11 @@ const Auth = () => {
                 setIsLogin(!isLogin);
                 setErrors({ email: "", password: "", fullName: "" });
               }}
-              className="text-accent hover:underline font-medium"
+              className="text-accent hover:underline"
             >
               {isLogin ? "Sign up" : "Sign in"}
             </button>
           </motion.p>
-        </div>
-      </div>
-
-      {/* Right Side - Image */}
-      <div className="hidden lg:block lg:flex-1 relative overflow-hidden">
-        <img 
-          src="https://mituedbfooabuyaciyew.supabase.co/storage/v1/object/public/apartment-images/skyline-loft.jpg" 
-          alt="Luxury apartment"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/40 to-transparent" />
-        <div className="absolute inset-0 flex items-center justify-center p-12">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-center text-foreground"
-          >
-            <h2 className="font-serif text-4xl xl:text-5xl font-medium mb-4">
-              Find Your
-              <br />
-              Perfect Home
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-md">
-              Discover curated apartments in the most desirable neighborhoods.
-            </p>
-          </motion.div>
         </div>
       </div>
     </div>

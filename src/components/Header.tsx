@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Menu, X, User, Heart, LogOut } from "lucide-react";
+import { Menu, X, User, Heart, LogOut, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -15,8 +15,18 @@ import { supabase } from "@/integrations/supabase/client";
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
@@ -38,8 +48,10 @@ const Header = () => {
   };
 
   const navItems = [
-    { label: "Apartments", href: "/apartments" },
-    { label: "About", href: "/#about" },
+    { label: "Rooms & Suites", href: "/apartments" },
+    { label: "Experiences", href: "/#about" },
+    { label: "Dining", href: "/#dining" },
+    { label: "Spa & Wellness", href: "/#spa" },
     { label: "Contact", href: "/#contact" },
   ];
 
@@ -67,49 +79,53 @@ const Header = () => {
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-      className="fixed top-0 left-0 right-0 z-40 glass"
+      transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        isScrolled
+          ? "glass py-3"
+          : "bg-transparent py-6"
+      }`}
     >
       <nav className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+        <div className="flex items-center justify-between">
           {/* Logo */}
           <Link
             to="/"
-            className="font-serif text-xl lg:text-2xl font-medium text-foreground"
+            className="font-serif text-2xl lg:text-3xl font-light tracking-wide text-primary-foreground"
           >
-            Maison
+            Aurelian
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-12">
+          <div className="hidden lg:flex items-center gap-10">
             {navItems.map((item) => (
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
-                className="link-underline text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className="link-underline text-xs font-medium uppercase tracking-luxury text-primary-foreground/80 hover:text-primary-foreground transition-colors"
               >
                 {item.label}
               </button>
             ))}
           </div>
 
-          {/* Auth Section */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Right Section */}
+          <div className="hidden lg:flex items-center gap-6">
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="rounded-full">
-                    <User size={20} />
+                  <Button variant="ghost" size="icon" className="rounded-full text-primary-foreground hover:bg-primary-foreground/10">
+                    <User size={18} />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48 bg-popover">
                   <DropdownMenuItem onClick={() => navigate("/dashboard")}>
                     <User size={16} className="mr-2" />
-                    Dashboard
+                    My Reservations
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/dashboard")}>
                     <Heart size={16} className="mr-2" />
-                    Favorites
+                    Saved Rooms
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut}>
@@ -122,26 +138,28 @@ const Header = () => {
               <Button
                 variant="ghost"
                 onClick={() => navigate("/auth")}
-                className="text-sm"
+                className="text-xs uppercase tracking-luxury text-primary-foreground hover:bg-primary-foreground/10"
               >
                 Sign In
               </Button>
             )}
 
+            <div className="w-px h-6 bg-primary-foreground/20" />
+
             <motion.button
               onClick={() => handleNavClick("/#contact")}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-medium rounded-full hover:opacity-90 transition-opacity"
+              className="px-6 py-3 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
             >
-              Book a Visit
+              Reserve Now
             </motion.button>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-foreground"
+            className="lg:hidden p-2 text-primary-foreground"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -156,58 +174,48 @@ const Header = () => {
           height: isOpen ? "auto" : 0,
           opacity: isOpen ? 1 : 0,
         }}
-        transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-        className="md:hidden overflow-hidden bg-background border-t border-border"
+        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+        className="lg:hidden overflow-hidden bg-primary/95 backdrop-blur-xl"
       >
-        <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
+        <div className="container mx-auto px-4 py-8 flex flex-col gap-6">
           {navItems.map((item, index) => (
             <motion.button
               key={item.label}
               initial={{ x: -20, opacity: 0 }}
               animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.08 }}
               onClick={() => handleNavClick(item.href)}
-              className="text-lg font-medium text-foreground py-2 text-left"
+              className="text-lg font-serif font-light text-primary-foreground py-2 text-left tracking-wide"
             >
               {item.label}
             </motion.button>
           ))}
+
+          <div className="h-px bg-primary-foreground/10 my-4" />
 
           {user ? (
             <>
               <motion.button
                 initial={{ x: -20, opacity: 0 }}
                 animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-                transition={{ delay: 0.3 }}
-                onClick={() => {
-                  setIsOpen(false);
-                  navigate("/dashboard");
-                }}
-                className="text-lg font-medium text-foreground py-2 text-left"
-              >
-                Dashboard
-              </motion.button>
-              <motion.button
-                initial={{ x: -20, opacity: 0 }}
-                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-                transition={{ delay: 0.35 }}
-                onClick={() => {
-                  setIsOpen(false);
-                  navigate("/dashboard");
-                }}
-                className="text-lg font-medium text-foreground py-2 text-left"
-              >
-                Favorites
-              </motion.button>
-              <motion.button
-                initial={{ x: -20, opacity: 0 }}
-                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
                 transition={{ delay: 0.4 }}
+                onClick={() => {
+                  setIsOpen(false);
+                  navigate("/dashboard");
+                }}
+                className="text-lg font-serif font-light text-primary-foreground py-2 text-left"
+              >
+                My Reservations
+              </motion.button>
+              <motion.button
+                initial={{ x: -20, opacity: 0 }}
+                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                transition={{ delay: 0.45 }}
                 onClick={() => {
                   setIsOpen(false);
                   handleSignOut();
                 }}
-                className="text-lg font-medium text-muted-foreground py-2 text-left"
+                className="text-lg font-serif font-light text-primary-foreground/60 py-2 text-left"
               >
                 Sign Out
               </motion.button>
@@ -216,12 +224,12 @@ const Header = () => {
             <motion.button
               initial={{ x: -20, opacity: 0 }}
               animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-              transition={{ delay: 0.3 }}
+              transition={{ delay: 0.4 }}
               onClick={() => {
                 setIsOpen(false);
                 navigate("/auth");
               }}
-              className="text-lg font-medium text-foreground py-2 text-left"
+              className="text-lg font-serif font-light text-primary-foreground py-2 text-left"
             >
               Sign In
             </motion.button>
@@ -232,9 +240,9 @@ const Header = () => {
             animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
             transition={{ delay: 0.5 }}
             onClick={() => handleNavClick("/#contact")}
-            className="mt-4 inline-flex justify-center px-6 py-3 bg-primary text-primary-foreground font-medium rounded-full"
+            className="mt-4 w-full py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury"
           >
-            Book a Visit
+            Reserve Now
           </motion.button>
         </div>
       </motion.div>

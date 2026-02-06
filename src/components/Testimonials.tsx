@@ -92,26 +92,30 @@ const Testimonials = () => {
   const currentTestimonial = testimonials[currentIndex];
 
   return (
-    <section className="py-16 lg:py-32 bg-muted overflow-hidden">
+    <section className="py-24 lg:py-40 bg-secondary/30 overflow-hidden">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-12 lg:mb-20">
-          <motion.p
+        <div className="text-center mb-16 lg:mb-24">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-sm font-medium tracking-wider uppercase text-accent mb-3"
+            className="flex items-center justify-center gap-4 mb-6"
           >
-            Testimonials
-          </motion.p>
+            <div className="w-16 h-px bg-accent" />
+            <span className="text-xs uppercase tracking-luxury text-accent">
+              Guest Experiences
+            </span>
+            <div className="w-16 h-px bg-accent" />
+          </motion.div>
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-foreground"
+            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground"
           >
-            What Our Residents Say
+            What Our Guests Say
           </motion.h2>
         </div>
 
@@ -160,7 +164,7 @@ const Testimonials = () => {
                   </div>
 
                   {/* Review */}
-                  <blockquote className="font-serif text-xl sm:text-2xl lg:text-3xl text-foreground leading-relaxed mb-8">
+                  <blockquote className="font-serif text-xl sm:text-2xl lg:text-3xl text-foreground font-light leading-relaxed mb-8 italic">
                     "{currentTestimonial.review}"
                   </blockquote>
 
