@@ -4,11 +4,12 @@ import { useSearchParams } from "react-router-dom";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SearchBar, { type SearchFiltersState } from "@/components/search/SearchBar";
 import ApartmentGridCard from "@/components/apartments/ApartmentGridCard";
 import { supabase } from "@/integrations/supabase/client";
+import { SlidersHorizontal, Grid3X3, LayoutList } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-interface Apartment {
+interface Room {
   id: string;
   title: string;
   slug: string;
@@ -22,12 +23,12 @@ interface Apartment {
 
 const Apartments = () => {
   const [searchParams] = useSearchParams();
-  const [apartments, setApartments] = useState<Apartment[]>([]);
-  const [filteredApartments, setFilteredApartments] = useState<Apartment[]>([]);
+  const [rooms, setRooms] = useState<Room[]>([]);
   const [loading, setLoading] = useState(true);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   useEffect(() => {
-    const fetchApartments = async () => {
+    const fetchRooms = async () => {
       const { data, error } = await supabase
         .from("apartments")
         .select("id, title, slug, location, bedrooms, size_sqft, price_monthly, images, amenities")
@@ -36,138 +37,114 @@ const Apartments = () => {
         .order("created_at", { ascending: false });
 
       if (error) {
-        console.error("Error fetching apartments:", error);
+        console.error("Error fetching rooms:", error);
       } else {
-        setApartments(data || []);
-        setFilteredApartments(data || []);
+        setRooms(data || []);
       }
       setLoading(false);
     };
 
-    fetchApartments();
+    fetchRooms();
   }, []);
-
-  const handleSearch = (filters: SearchFiltersState) => {
-    let results = [...apartments];
-
-    // Filter by search query
-    if (filters.query) {
-      const query = filters.query.toLowerCase();
-      results = results.filter(
-        (apt) =>
-          apt.title.toLowerCase().includes(query) ||
-          apt.location.toLowerCase().includes(query)
-      );
-    }
-
-    // Filter by location
-    if (filters.location) {
-      results = results.filter((apt) =>
-        apt.location.toLowerCase().includes(filters.location.toLowerCase())
-      );
-    }
-
-    // Filter by price range
-    results = results.filter(
-      (apt) =>
-        apt.price_monthly >= filters.minPrice &&
-        apt.price_monthly <= filters.maxPrice
-    );
-
-    // Filter by bedrooms
-    if (filters.bedrooms.length > 0) {
-      results = results.filter((apt) => {
-        if (filters.bedrooms.includes(3)) {
-          return filters.bedrooms.includes(apt.bedrooms) || apt.bedrooms >= 3;
-        }
-        return filters.bedrooms.includes(apt.bedrooms);
-      });
-    }
-
-    // Filter by amenities
-    if (filters.amenities.length > 0) {
-      results = results.filter((apt) =>
-        filters.amenities.every((amenity) =>
-          apt.amenities?.includes(amenity)
-        )
-      );
-    }
-
-    setFilteredApartments(results);
-  };
 
   return (
     <div className="min-h-screen bg-background">
       <CustomCursor />
       <Header />
 
-      <main className="pt-24 pb-16">
+      <main className="pt-32 pb-24">
         <div className="container mx-auto px-4 lg:px-8">
           {/* Page Header */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 lg:mb-12"
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16 lg:mb-24"
           >
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-foreground mb-4">
-              Browse Apartments
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <div className="w-16 h-px bg-accent" />
+              <span className="text-xs uppercase tracking-luxury text-accent">
+                Accommodations
+              </span>
+              <div className="w-16 h-px bg-accent" />
+            </div>
+            
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground mb-6">
+              Rooms & Suites
             </h1>
-            <p className="text-muted-foreground max-w-2xl">
-              Explore our curated collection of premium apartments across the city's
-              most desirable neighborhoods.
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
+              Each of our sanctuaries is thoughtfully designed to offer the perfect blend
+              of luxury, comfort, and breathtaking ocean views.
             </p>
           </motion.div>
 
-          {/* Search Bar */}
-          <div className="mb-8 lg:mb-12">
-            <SearchBar
-              onSearch={handleSearch}
-              initialFilters={{
-                query: searchParams.get("q") || "",
-                location: searchParams.get("location") || "",
-              }}
-            />
-          </div>
+          {/* Filters Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-12 pb-6 border-b border-border"
+          >
+            <p className="text-muted-foreground font-light">
+              Showing <span className="text-foreground">{rooms.length}</span> {rooms.length === 1 ? 'room' : 'rooms'}
+            </p>
+            
+            <div className="flex items-center gap-4">
+              <Button variant="outline" size="sm" className="gap-2 text-xs uppercase tracking-wide">
+                <SlidersHorizontal size={14} />
+                Filters
+              </Button>
+              
+              <div className="flex border border-border">
+                <button
+                  onClick={() => setViewMode("grid")}
+                  className={`p-2 transition-colors ${viewMode === "grid" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  <Grid3X3 size={16} />
+                </button>
+                <button
+                  onClick={() => setViewMode("list")}
+                  className={`p-2 transition-colors ${viewMode === "list" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  <LayoutList size={16} />
+                </button>
+              </div>
+            </div>
+          </motion.div>
 
           {/* Results */}
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[4/5] bg-muted rounded-2xl animate-pulse"
+                  className="aspect-[3/4] bg-muted animate-pulse"
                 />
               ))}
             </div>
-          ) : filteredApartments.length === 0 ? (
+          ) : rooms.length === 0 ? (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-16"
+              className="text-center py-24"
             >
-              <p className="text-xl text-muted-foreground mb-4">
-                No apartments found matching your criteria.
+              <p className="font-serif text-2xl text-foreground mb-4">
+                No rooms available at the moment
               </p>
-              <p className="text-muted-foreground">
-                Try adjusting your filters or search terms.
+              <p className="text-muted-foreground font-light">
+                Please check back soon or contact our concierge for assistance.
               </p>
             </motion.div>
           ) : (
-            <>
-              <p className="text-muted-foreground mb-6">
-                Showing {filteredApartments.length} apartment
-                {filteredApartments.length !== 1 ? "s" : ""}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                {filteredApartments.map((apartment, index) => (
-                  <ApartmentGridCard
-                    key={apartment.id}
-                    apartment={apartment}
-                    index={index}
-                  />
-                ))}
-              </div>
-            </>
+            <div className={`grid gap-8 ${viewMode === "grid" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}>
+              {rooms.map((room, index) => (
+                <ApartmentGridCard
+                  key={room.id}
+                  apartment={room}
+                  index={index}
+                />
+              ))}
+            </div>
           )}
         </div>
       </main>

@@ -1,24 +1,32 @@
 import { motion } from "framer-motion";
-import { Instagram, Twitter, Linkedin } from "lucide-react";
+import { Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const links = {
-    company: [
+    resort: [
+      { label: "Rooms & Suites", href: "/apartments", isRoute: true },
+      { label: "Dining", href: "/#dining", isAnchor: true },
+      { label: "Spa & Wellness", href: "/#spa", isAnchor: true },
+      { label: "Experiences", href: "/#about", isAnchor: true },
+    ],
+    information: [
       { label: "About Us", href: "/#about", isAnchor: true },
+      { label: "Contact", href: "/#contact", isAnchor: true },
       { label: "Careers", href: "/careers", isRoute: true },
       { label: "Press", href: "/press", isRoute: true },
     ],
-    support: [
-      { label: "Contact", href: "/#contact", isAnchor: true },
+    legal: [
+      { label: "Privacy Policy", href: "/privacy", isRoute: true },
+      { label: "Terms of Service", href: "/terms", isRoute: true },
       { label: "FAQ", href: "/faq", isRoute: true },
-      { label: "Terms", href: "/terms", isRoute: true },
     ],
     social: [
       { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-      { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+      { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+      { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
       { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
     ],
   };
@@ -33,75 +41,21 @@ const Footer = () => {
   };
 
   return (
-    <footer className="py-12 lg:py-16 bg-background border-t border-border">
+    <footer className="py-16 lg:py-24 bg-foreground text-background">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+        {/* Top Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
           {/* Brand */}
-          <div className="col-span-2 lg:col-span-1">
-            <Link to="/" className="font-serif text-2xl font-medium text-foreground">
-              Maison
+          <div className="lg:col-span-4">
+            <Link to="/" className="font-serif text-3xl font-light text-background">
+              Aurelian
             </Link>
-            <p className="text-muted-foreground text-sm mt-3 max-w-xs">
-              Curated apartments for those who appreciate thoughtful design and modern living.
+            <p className="text-background/60 text-sm mt-4 max-w-xs font-light leading-relaxed">
+              Where luxury meets serenity. An oceanfront sanctuary in the heart of the Maldives.
             </p>
-          </div>
 
-          {/* Company Links */}
-          <div>
-            <h4 className="text-sm font-medium text-foreground mb-4">Company</h4>
-            <ul className="space-y-3">
-              {links.company.map((link) => (
-                <li key={link.label}>
-                  {link.isAnchor ? (
-                    <button
-                      onClick={() => handleAnchorClick(link.href)}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {link.label}
-                    </button>
-                  ) : (
-                    <Link
-                      to={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support Links */}
-          <div>
-            <h4 className="text-sm font-medium text-foreground mb-4">Support</h4>
-            <ul className="space-y-3">
-              {links.support.map((link) => (
-                <li key={link.label}>
-                  {link.isAnchor ? (
-                    <button
-                      onClick={() => handleAnchorClick(link.href)}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {link.label}
-                    </button>
-                  ) : (
-                    <Link
-                      to={link.href}
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h4 className="text-sm font-medium text-foreground mb-4">Follow Us</h4>
-            <div className="flex gap-4">
+            {/* Social Links */}
+            <div className="flex gap-3 mt-8">
               {links.social.map((social) => (
                 <motion.a
                   key={social.label}
@@ -111,28 +65,118 @@ const Footer = () => {
                   aria-label={social.label}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+                  className="w-10 h-10 flex items-center justify-center border border-background/20 text-background/60 hover:text-background hover:border-accent transition-colors"
                 >
-                  <social.icon size={18} />
+                  <social.icon size={16} />
                 </motion.a>
               ))}
             </div>
           </div>
+
+          {/* Resort Links */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs uppercase tracking-luxury text-background/40 mb-6">
+              Resort
+            </h4>
+            <ul className="space-y-4">
+              {links.resort.map((link) => (
+                <li key={link.label}>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => handleAnchorClick(link.href)}
+                      className="text-sm text-background/60 hover:text-background transition-colors font-light"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-background/60 hover:text-background transition-colors font-light"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Information Links */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs uppercase tracking-luxury text-background/40 mb-6">
+              Information
+            </h4>
+            <ul className="space-y-4">
+              {links.information.map((link) => (
+                <li key={link.label}>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => handleAnchorClick(link.href)}
+                      className="text-sm text-background/60 hover:text-background transition-colors font-light"
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-sm text-background/60 hover:text-background transition-colors font-light"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal Links */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs uppercase tracking-luxury text-background/40 mb-6">
+              Legal
+            </h4>
+            <ul className="space-y-4">
+              {links.legal.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.href}
+                    className="text-sm text-background/60 hover:text-background transition-colors font-light"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Newsletter */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs uppercase tracking-luxury text-background/40 mb-6">
+              Newsletter
+            </h4>
+            <p className="text-sm text-background/60 font-light mb-4">
+              Exclusive offers and updates
+            </p>
+            <div className="flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                className="flex-1 px-0 py-2 bg-transparent border-0 border-b border-background/20 text-background placeholder:text-background/30 focus:outline-none focus:border-accent text-sm font-light"
+              />
+            </div>
+          </div>
         </div>
 
+        {/* Divider */}
+        <div className="h-px bg-background/10 mb-8" />
+
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            © {currentYear} Maison. All rights reserved.
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-background/40 font-light">
+            © {currentYear} Aurelian Resort & Spa. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Terms of Service
-            </Link>
-          </div>
+          <p className="text-xs text-background/40 font-light">
+            North Malé Atoll, Maldives
+          </p>
         </div>
       </div>
     </footer>
