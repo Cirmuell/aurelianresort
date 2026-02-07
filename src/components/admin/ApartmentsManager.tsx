@@ -283,9 +283,9 @@ const ApartmentsManager = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h2 className="font-serif text-2xl lg:text-3xl font-medium text-foreground">
-            Apartments
+            Rooms & Suites
           </h2>
-          <p className="text-muted-foreground">Manage your property listings</p>
+          <p className="text-muted-foreground">Manage your hotel room listings</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="icon" onClick={fetchApartments} disabled={loading}>
@@ -294,12 +294,12 @@ const ApartmentsManager = () => {
           <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) resetForm(); }}>
             <Button className="gap-2" onClick={() => setIsDialogOpen(true)}>
               <Plus size={18} />
-              Add Apartment
+              Add Room
             </Button>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>
-                  {editingApartment ? "Edit Apartment" : "Add New Apartment"}
+                  {editingApartment ? "Edit Room" : "Add New Room"}
                 </DialogTitle>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -324,17 +324,17 @@ const ApartmentsManager = () => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="location">Location *</Label>
+                    <Label htmlFor="location">Resort Area *</Label>
                     <Input
                       id="location"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      placeholder="Manhattan, NY"
+                      placeholder="Oceanfront Villa, Beach House"
                       required
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="price">Price (Monthly) *</Label>
+                    <Label htmlFor="price">Nightly Rate ($) *</Label>
                     <Input
                       id="price"
                       type="number"
@@ -346,13 +346,13 @@ const ApartmentsManager = () => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="bedrooms">Bedrooms</Label>
+                    <Label htmlFor="bedrooms">Max Guests</Label>
                     <Input
                       id="bedrooms"
                       type="number"
-                      min="0"
+                      min="1"
                       value={formData.bedrooms}
-                      onChange={(e) => setFormData({ ...formData, bedrooms: parseInt(e.target.value) || 0 })}
+                      onChange={(e) => setFormData({ ...formData, bedrooms: parseInt(e.target.value) || 1 })}
                     />
                   </div>
                   <div className="space-y-2">

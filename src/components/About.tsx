@@ -116,20 +116,20 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5 }}
-              className="absolute bottom-8 left-8 right-8 backdrop-blur-xl bg-background/80 p-6"
+              className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 backdrop-blur-xl bg-background/80 p-4 sm:p-6"
             >
-              <div className="grid grid-cols-3 gap-4 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
                 <div>
-                  <p className="font-serif text-3xl font-light text-foreground">15</p>
-                  <p className="text-xs uppercase tracking-luxury text-muted-foreground mt-1">Years</p>
+                  <p className="font-serif text-xl sm:text-2xl lg:text-3xl font-light text-foreground">15</p>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-luxury text-muted-foreground mt-1">Years</p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl font-light text-foreground">98%</p>
-                  <p className="text-xs uppercase tracking-luxury text-muted-foreground mt-1">Satisfaction</p>
+                  <p className="font-serif text-xl sm:text-2xl lg:text-3xl font-light text-foreground">98%</p>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-luxury text-muted-foreground mt-1">Satisfaction</p>
                 </div>
                 <div>
-                  <p className="font-serif text-3xl font-light text-foreground">5★</p>
-                  <p className="text-xs uppercase tracking-luxury text-muted-foreground mt-1">Rating</p>
+                  <p className="font-serif text-xl sm:text-2xl lg:text-3xl font-light text-foreground">5★</p>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-luxury text-muted-foreground mt-1">Rating</p>
                 </div>
               </div>
             </motion.div>
