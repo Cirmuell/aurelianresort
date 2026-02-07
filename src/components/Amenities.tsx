@@ -40,7 +40,7 @@ const Amenities = () => {
   ];
 
   return (
-    <section id="spa" className="py-24 lg:py-40 bg-background overflow-hidden">
+    <section id="dining" className="py-24 lg:py-40 bg-background overflow-hidden">
       <div className="container mx-auto px-4 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 lg:mb-24">

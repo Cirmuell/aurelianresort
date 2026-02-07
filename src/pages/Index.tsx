@@ -48,7 +48,7 @@ const Index = () => {
     fetchFeaturedRooms();
   }, []);
 
-  // Transform data for FeaturedRooms component
+  // Transform data for FeaturedRooms component (price_monthly is actually nightly rate)
   const roomsForDisplay = featuredRooms.map((room) => ({
     image: room.images?.[0] || "/placeholder.svg",
     title: room.title,

@@ -8,9 +8,9 @@ const Footer = () => {
   const links = {
     resort: [
       { label: "Rooms & Suites", href: "/apartments", isRoute: true },
-      { label: "Dining", href: "/#dining", isAnchor: true },
-      { label: "Spa & Wellness", href: "/#spa", isAnchor: true },
-      { label: "Experiences", href: "/#about", isAnchor: true },
+      { label: "Dining", href: "/dining", isRoute: true },
+      { label: "Spa & Wellness", href: "/spa", isRoute: true },
+      { label: "Experiences", href: "/experiences", isRoute: true },
     ],
     information: [
       { label: "About Us", href: "/#about", isAnchor: true },
@@ -81,21 +81,12 @@ const Footer = () => {
             <ul className="space-y-4">
               {links.resort.map((link) => (
                 <li key={link.label}>
-                  {link.isAnchor ? (
-                    <button
-                      onClick={() => handleAnchorClick(link.href)}
-                      className="text-sm text-background/60 hover:text-background transition-colors font-light"
-                    >
-                      {link.label}
-                    </button>
-                  ) : (
-                    <Link
-                      to={link.href}
-                      className="text-sm text-background/60 hover:text-background transition-colors font-light"
-                    >
-                      {link.label}
-                    </Link>
-                  )}
+                  <Link
+                    to={link.href}
+                    className="text-sm text-background/60 hover:text-background transition-colors font-light"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>

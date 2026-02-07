@@ -90,21 +90,21 @@ const AdminStats = () => {
 
   const statCards = [
     {
-      title: "Total Apartments",
+      title: "Total Rooms",
       value: stats.totalApartments,
       icon: Building2,
       description: `${stats.availableApartments} available`,
       color: "text-blue-500",
     },
     {
-      title: "Registered Users",
+      title: "Registered Guests",
       value: stats.totalUsers,
       icon: Users,
       description: "Total profiles",
       color: "text-green-500",
     },
     {
-      title: "Pending Requests",
+      title: "Pending Reservations",
       value: stats.pendingRequests,
       icon: Calendar,
       description: `${stats.confirmedRequests} confirmed`,
@@ -114,7 +114,7 @@ const AdminStats = () => {
       title: "Average Rating",
       value: stats.averageRating.toFixed(1),
       icon: Star,
-      description: "From testimonials",
+      description: "From guest reviews",
       color: "text-yellow-500",
     },
   ];
@@ -136,7 +136,7 @@ const AdminStats = () => {
           Dashboard Overview
         </h2>
         <p className="text-muted-foreground">
-          Monitor your property management metrics at a glance.
+          Monitor your hotel management metrics at a glance.
         </p>
       </div>
 
@@ -170,13 +170,13 @@ const AdminStats = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
-            Recent Viewing Requests
+            Recent Reservations
           </CardTitle>
         </CardHeader>
         <CardContent>
           {recentRequests.length === 0 ? (
             <p className="text-muted-foreground text-center py-8">
-              No viewing requests yet.
+              No reservations yet.
             </p>
           ) : (
             <div className="space-y-4">

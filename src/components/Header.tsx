@@ -49,9 +49,9 @@ const Header = () => {
 
   const navItems = [
     { label: "Rooms & Suites", href: "/apartments" },
-    { label: "Experiences", href: "/#about" },
-    { label: "Dining", href: "/#dining" },
-    { label: "Spa & Wellness", href: "/#spa" },
+    { label: "Experiences", href: "/experiences" },
+    { label: "Dining", href: "/dining" },
+    { label: "Spa & Wellness", href: "/spa" },
     { label: "Contact", href: "/#contact" },
   ];
 
@@ -82,7 +82,7 @@ const Header = () => {
       transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
         isScrolled
-          ? "glass py-3"
+          ? "bg-background/95 backdrop-blur-xl shadow-sm py-3"
           : "bg-transparent py-6"
       }`}
     >
@@ -91,7 +91,9 @@ const Header = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="font-serif text-2xl lg:text-3xl font-light tracking-wide text-primary-foreground"
+            className={`font-serif text-2xl lg:text-3xl font-light tracking-wide transition-colors duration-300 ${
+              isScrolled ? "text-foreground" : "text-primary-foreground"
+            }`}
           >
             Aurelian
           </Link>
@@ -102,7 +104,11 @@ const Header = () => {
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
-                className="link-underline text-xs font-medium uppercase tracking-luxury text-primary-foreground/80 hover:text-primary-foreground transition-colors"
+                className={`link-underline text-xs font-medium uppercase tracking-luxury transition-colors ${
+                  isScrolled 
+                    ? "text-muted-foreground hover:text-foreground" 
+                    : "text-primary-foreground/80 hover:text-primary-foreground"
+                }`}
               >
                 {item.label}
               </button>
@@ -114,7 +120,15 @@ const Header = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="rounded-full text-primary-foreground hover:bg-primary-foreground/10">
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className={`rounded-full transition-colors ${
+                      isScrolled 
+                        ? "text-foreground hover:bg-muted" 
+                        : "text-primary-foreground hover:bg-primary-foreground/10"
+                    }`}
+                  >
                     <User size={18} />
                   </Button>
                 </DropdownMenuTrigger>
@@ -138,13 +152,17 @@ const Header = () => {
               <Button
                 variant="ghost"
                 onClick={() => navigate("/auth")}
-                className="text-xs uppercase tracking-luxury text-primary-foreground hover:bg-primary-foreground/10"
+                className={`text-xs uppercase tracking-luxury transition-colors ${
+                  isScrolled 
+                    ? "text-foreground hover:bg-muted" 
+                    : "text-primary-foreground hover:bg-primary-foreground/10"
+                }`}
               >
                 Sign In
               </Button>
             )}
 
-            <div className="w-px h-6 bg-primary-foreground/20" />
+            <div className={`w-px h-6 ${isScrolled ? "bg-border" : "bg-primary-foreground/20"}`} />
 
             <motion.button
               onClick={() => handleNavClick("/#contact")}
@@ -159,7 +177,9 @@ const Header = () => {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-primary-foreground"
+            className={`lg:hidden p-2 transition-colors ${
+              isScrolled ? "text-foreground" : "text-primary-foreground"
+            }`}
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}

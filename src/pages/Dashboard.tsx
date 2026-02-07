@@ -321,11 +321,11 @@ const Dashboard = () => {
             <TabsList className="mb-8 w-full sm:w-auto flex overflow-x-auto">
               <TabsTrigger value="favorites" className="gap-1 sm:gap-2 text-xs sm:text-sm flex-shrink-0">
                 <Heart size={14} className="sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">Favorites</span> ({favorites.length})
+                <span className="hidden sm:inline">Saved Rooms</span> ({favorites.length})
               </TabsTrigger>
               <TabsTrigger value="viewings" className="gap-1 sm:gap-2 text-xs sm:text-sm flex-shrink-0">
                 <Calendar size={14} className="sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">Viewings</span> ({viewingRequests.length})
+                <span className="hidden sm:inline">Reservations</span> ({viewingRequests.length})
               </TabsTrigger>
               <TabsTrigger value="profile" className="gap-1 sm:gap-2 text-xs sm:text-sm flex-shrink-0">
                 <User size={14} className="sm:w-4 sm:h-4" />
@@ -346,10 +346,10 @@ const Dashboard = () => {
                     No favorites yet
                   </p>
                   <p className="text-muted-foreground mb-6">
-                    Start exploring apartments and save your favorites here.
+                    Start exploring rooms and save your favorites here.
                   </p>
                   <Button onClick={() => navigate("/apartments")}>
-                    Browse Apartments
+                    Browse Rooms
                   </Button>
                 </motion.div>
               ) : (
@@ -409,7 +409,7 @@ const Dashboard = () => {
               )}
             </TabsContent>
 
-            {/* Viewing Requests Tab */}
+            {/* Reservations Tab */}
             <TabsContent value="viewings">
               {viewingRequests.length === 0 ? (
                 <motion.div
@@ -419,13 +419,13 @@ const Dashboard = () => {
                 >
                   <Calendar size={48} className="mx-auto text-muted-foreground/50 mb-4" />
                   <p className="text-xl text-muted-foreground mb-2">
-                    No viewing requests
+                    No reservations yet
                   </p>
                   <p className="text-muted-foreground mb-6">
-                    Schedule a viewing for any apartment you're interested in.
+                    Book your stay in any of our luxurious rooms.
                   </p>
                   <Button onClick={() => navigate("/apartments")}>
-                    Browse Apartments
+                    Browse Rooms
                   </Button>
                 </motion.div>
               ) : (

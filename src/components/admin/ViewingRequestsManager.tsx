@@ -128,9 +128,9 @@ const ViewingRequestsManager = () => {
     <div className="space-y-6">
       <div>
         <h2 className="font-serif text-2xl lg:text-3xl font-medium text-foreground">
-          Viewing Requests
+          Reservations
         </h2>
-        <p className="text-muted-foreground">Manage property viewing appointments</p>
+        <p className="text-muted-foreground">Manage guest reservations and bookings</p>
       </div>
 
       {/* Filters */}
@@ -138,7 +138,7 @@ const ViewingRequestsManager = () => {
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search by apartment..."
+            placeholder="Search by room..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -195,8 +195,8 @@ const ViewingRequestsManager = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Apartment</TableHead>
-                    <TableHead className="hidden sm:table-cell">Date</TableHead>
+                    <TableHead>Room</TableHead>
+                    <TableHead className="hidden sm:table-cell">Check-in</TableHead>
                     <TableHead className="hidden md:table-cell">Time</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead className="w-32">Actions</TableHead>
