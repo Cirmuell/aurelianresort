@@ -1,12 +1,31 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Clock, Utensils, Wine, Leaf } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Contact from "@/components/Contact";
 import restaurantImage from "@/assets/amenities/restaurant.jpg";
 
 const Dining = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const reservationRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to reservation form on page load
+  useEffect(() => {
+    if (location.hash === "#reserve" || location.search.includes("reserve")) {
+      setTimeout(() => {
+        reservationRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, [location]);
+
+  const scrollToReservation = () => {
+    reservationRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const restaurants = [
     {
       name: "The Azure Restaurant",
@@ -185,12 +204,12 @@ const Dining = () => {
                       <p className="text-sm text-muted-foreground">
                         Dress Code: {restaurant.dress}
                       </p>
-                      <Link 
-                        to="/#contact" 
-                        className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors"
+                      <button 
+                        onClick={scrollToReservation}
+                        className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors cursor-pointer"
                       >
                         Reserve a Table →
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </motion.div>
@@ -220,21 +239,25 @@ const Dining = () => {
               Create unforgettable moments with bespoke private dining experiences
               tailored to your preferences.
             </motion.p>
-            <Link to="/#contact">
-              <motion.button
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
-              >
-                Inquire Now
-              </motion.button>
-            </Link>
+            <motion.button
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={scrollToReservation}
+              className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors cursor-pointer"
+            >
+              Inquire Now
+            </motion.button>
           </div>
         </section>
+
+        {/* Reservation Form */}
+        <div ref={reservationRef}>
+          <Contact />
+        </div>
       </main>
 
       <Footer />

@@ -1,12 +1,31 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Sparkles, Leaf, Droplets, Heart, Clock, Star } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Contact from "@/components/Contact";
 import spaImage from "@/assets/amenities/spa.jpg";
 
 const Spa = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const bookingRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to booking form on page load if hash present
+  useEffect(() => {
+    if (location.hash === "#book" || location.search.includes("book")) {
+      setTimeout(() => {
+        bookingRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, [location]);
+
+  const scrollToBooking = () => {
+    bookingRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const treatments = [
     {
       category: "Signature Treatments",
@@ -183,12 +202,12 @@ const Spa = () => {
                             <Clock size={12} className="text-accent" />
                             <span>{treatment.duration}</span>
                           </div>
-                          <Link 
-                            to="/#contact" 
-                            className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors opacity-0 group-hover:opacity-100"
+                          <button 
+                            onClick={scrollToBooking}
+                            className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer"
                           >
                             Book Now →
-                          </Link>
+                          </button>
                         </div>
                       </motion.div>
                     ))}
@@ -242,16 +261,18 @@ const Spa = () => {
                 transition={{ delay: 0.2 }}
                 className="flex flex-col sm:flex-row gap-4 justify-center"
               >
-                <Link to="/apartments">
-                  <button className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors">
-                    View Packages
-                  </button>
-                </Link>
-                <Link to="/#contact">
-                  <button className="px-10 py-4 border border-primary-foreground/30 text-primary-foreground text-xs font-medium uppercase tracking-luxury hover:bg-primary-foreground/10 transition-colors">
-                    Book Consultation
-                  </button>
-                </Link>
+                <button 
+                  onClick={scrollToBooking}
+                  className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors cursor-pointer"
+                >
+                  View Packages
+                </button>
+                <button 
+                  onClick={scrollToBooking}
+                  className="px-10 py-4 border border-primary-foreground/30 text-primary-foreground text-xs font-medium uppercase tracking-luxury hover:bg-primary-foreground/10 transition-colors cursor-pointer"
+                >
+                  Book Consultation
+                </button>
               </motion.div>
             </div>
           </div>
@@ -274,6 +295,11 @@ const Spa = () => {
             </div>
           </div>
         </section>
+
+        {/* Booking Form */}
+        <div ref={bookingRef}>
+          <Contact />
+        </div>
       </main>
 
       <Footer />
