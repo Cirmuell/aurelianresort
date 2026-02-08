@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { Palmtree, Waves, Sun, Anchor } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
@@ -7,16 +8,30 @@ import Footer from "@/components/Footer";
 import heroHotel from "@/assets/hero-hotel.jpg";
 
 // Experience images
-import poolImage from "@/assets/amenities/spa.jpg";
+import infinityPoolImage from "@/assets/experiences/infinity-pool.jpg";
 import restaurantImage from "@/assets/amenities/restaurant.jpg";
-import penthouseImage from "@/assets/rooms/penthouse.jpg";
-import oceanViewImage from "@/assets/rooms/ocean-view.jpg";
-import luxurySuiteImage from "@/assets/rooms/luxury-suite.jpg";
+import divingImage from "@/assets/experiences/diving.jpg";
+import yogaImage from "@/assets/experiences/yoga.jpg";
+import excursionsImage from "@/assets/experiences/excursions.jpg";
+import waterSportsImage from "@/assets/experiences/water-sports.jpg";
 
 const Experiences = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Auto-scroll to contact section if hash is present
+  useEffect(() => {
+    if (location.hash === "#contact") {
+      setTimeout(() => {
+        const element = document.querySelector("#contact");
+        element?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, [location]);
+
   const experiences = [
     {
-      image: poolImage,
+      image: infinityPoolImage,
       title: "Infinity Pools",
       description: "Three stunning oceanfront pools including our signature adults-only infinity pool overlooking the Indian Ocean.",
       features: ["Ocean View", "Poolside Service", "Sunset Deck"],
@@ -28,25 +43,25 @@ const Experiences = () => {
       features: ["5 Restaurants", "Private Dining", "Wine Cellar"],
     },
     {
-      image: penthouseImage,
+      image: divingImage,
       title: "Diving & Snorkeling",
       description: "Discover vibrant coral reefs and marine life with our PADI-certified diving center and guided snorkeling excursions.",
       features: ["PADI Certification", "Night Dives", "Marine Biologist Tours"],
     },
     {
-      image: oceanViewImage,
+      image: yogaImage,
       title: "Sunrise Yoga",
       description: "Begin each day with oceanfront yoga sessions led by experienced instructors on our private beach platform.",
       features: ["Daily Classes", "Private Sessions", "Meditation"],
     },
     {
-      image: luxurySuiteImage,
+      image: excursionsImage,
       title: "Island Excursions",
       description: "Explore the Maldives with curated excursions to nearby islands, sandbanks, and local fishing villages.",
       features: ["Sandbank Picnics", "Sunset Cruises", "Dolphin Watching"],
     },
     {
-      image: heroHotel,
+      image: waterSportsImage,
       title: "Water Sports",
       description: "From paddleboarding to jet skiing, explore the crystal-clear waters with our comprehensive water sports program.",
       features: ["Jet Ski", "Kayaking", "Parasailing"],
@@ -59,6 +74,14 @@ const Experiences = () => {
     { icon: Sun, value: "24/7", label: "Activities" },
     { icon: Anchor, value: "15+", label: "Water Sports" },
   ];
+
+  const handleContactClick = () => {
+    navigate("/#contact");
+    setTimeout(() => {
+      const element = document.querySelector("#contact");
+      element?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -228,19 +251,18 @@ const Experiences = () => {
               Let our concierge team craft a personalized experience just for you.
               From private island picnics to underwater dining, we make dreams reality.
             </motion.p>
-            <Link to="/#contact">
-              <motion.button
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
-              >
-                Contact Concierge
-              </motion.button>
-            </Link>
+            <motion.button
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={handleContactClick}
+              className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
+            >
+              Contact Concierge
+            </motion.button>
           </div>
         </section>
 

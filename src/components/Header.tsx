@@ -191,79 +191,88 @@ const Header = () => {
       <motion.div
         initial={false}
         animate={{
-          height: isOpen ? "auto" : 0,
+          height: isOpen ? "100dvh" : 0,
           opacity: isOpen ? 1 : 0,
         }}
         transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-        className="lg:hidden overflow-hidden bg-primary/95 backdrop-blur-xl"
+        className="lg:hidden overflow-hidden bg-primary/95 backdrop-blur-xl fixed inset-x-0 top-0"
+        style={{ paddingTop: isScrolled ? "60px" : "84px" }}
       >
-        <div className="container mx-auto px-4 py-8 flex flex-col gap-6">
-          {navItems.map((item, index) => (
-            <motion.button
-              key={item.label}
-              initial={{ x: -20, opacity: 0 }}
-              animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-              transition={{ delay: index * 0.08 }}
-              onClick={() => handleNavClick(item.href)}
-              className="text-lg font-serif font-light text-primary-foreground py-2 text-left tracking-wide"
-            >
-              {item.label}
-            </motion.button>
-          ))}
+        <div className="container mx-auto px-4 py-8 flex flex-col h-full">
+          {/* Nav Links with proper spacing */}
+          <div className="flex-1 flex flex-col gap-4">
+            {navItems.map((item, index) => (
+              <motion.button
+                key={item.label}
+                initial={{ x: -20, opacity: 0 }}
+                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                transition={{ delay: index * 0.08 }}
+                onClick={() => handleNavClick(item.href)}
+                className="text-lg font-serif font-light text-primary-foreground py-2 text-left tracking-wide"
+              >
+                {item.label}
+              </motion.button>
+            ))}
 
-          <div className="h-px bg-primary-foreground/10 my-4" />
+            <div className="h-px bg-primary-foreground/10 my-2" />
 
-          {user ? (
-            <>
+            {user ? (
+              <>
+                <motion.button
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                  transition={{ delay: 0.4 }}
+                  onClick={() => {
+                    setIsOpen(false);
+                    navigate("/dashboard");
+                  }}
+                  className="text-lg font-serif font-light text-primary-foreground py-2 text-left"
+                >
+                  My Reservations
+                </motion.button>
+                <motion.button
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+                  transition={{ delay: 0.45 }}
+                  onClick={() => {
+                    setIsOpen(false);
+                    handleSignOut();
+                  }}
+                  className="text-lg font-serif font-light text-primary-foreground/60 py-2 text-left"
+                >
+                  Sign Out
+                </motion.button>
+              </>
+            ) : (
               <motion.button
                 initial={{ x: -20, opacity: 0 }}
                 animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
                 transition={{ delay: 0.4 }}
                 onClick={() => {
                   setIsOpen(false);
-                  navigate("/dashboard");
+                  navigate("/auth");
                 }}
                 className="text-lg font-serif font-light text-primary-foreground py-2 text-left"
               >
-                My Reservations
+                Sign In
               </motion.button>
-              <motion.button
-                initial={{ x: -20, opacity: 0 }}
-                animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-                transition={{ delay: 0.45 }}
-                onClick={() => {
-                  setIsOpen(false);
-                  handleSignOut();
-                }}
-                className="text-lg font-serif font-light text-primary-foreground/60 py-2 text-left"
-              >
-                Sign Out
-              </motion.button>
-            </>
-          ) : (
-            <motion.button
-              initial={{ x: -20, opacity: 0 }}
-              animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
-              transition={{ delay: 0.4 }}
-              onClick={() => {
-                setIsOpen(false);
-                navigate("/auth");
-              }}
-              className="text-lg font-serif font-light text-primary-foreground py-2 text-left"
-            >
-              Sign In
-            </motion.button>
-          )}
+            )}
+          </div>
 
-          <motion.button
-            initial={{ x: -20, opacity: 0 }}
-            animate={isOpen ? { x: 0, opacity: 1 } : { x: -20, opacity: 0 }}
+          {/* Fixed Reserve Button at Bottom */}
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={isOpen ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
             transition={{ delay: 0.5 }}
-            onClick={() => handleNavClick("/#contact")}
-            className="mt-4 w-full py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury"
+            className="pb-safe pt-4"
           >
-            Reserve Now
-          </motion.button>
+            <button
+              onClick={() => handleNavClick("/#contact")}
+              className="w-full py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury"
+            >
+              Reserve Now
+            </button>
+          </motion.div>
         </div>
       </motion.div>
     </motion.header>
