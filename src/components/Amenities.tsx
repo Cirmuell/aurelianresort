@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Utensils, Dumbbell, Waves, Sparkles, Car, Wifi } from "lucide-react";
 
 // Import images
@@ -81,51 +82,65 @@ const Amenities = () => {
 
         {/* Featured Images */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-16 lg:mb-24">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative aspect-[4/3] overflow-hidden group"
-          >
-            <img
-              src={restaurantImage}
-              alt="Fine dining restaurant"
-              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-            <div className="absolute bottom-8 left-8">
-              <p className="text-xs uppercase tracking-luxury text-primary-foreground/70 mb-2">
-                Culinary Excellence
-              </p>
-              <h3 className="font-serif text-3xl font-light text-primary-foreground">
-                The Azure Restaurant
-              </h3>
-            </div>
-          </motion.div>
+          <Link to="/dining">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative aspect-[4/3] overflow-hidden group cursor-pointer"
+            >
+              <img
+                src={restaurantImage}
+                alt="Fine dining restaurant"
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+              <div className="absolute bottom-8 left-8">
+                <p className="text-xs uppercase tracking-luxury text-primary-foreground/70 mb-2">
+                  Culinary Excellence
+                </p>
+                <h3 className="font-serif text-3xl font-light text-primary-foreground">
+                  The Azure Restaurant
+                </h3>
+              </div>
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-primary/20">
+                <span className="text-xs uppercase tracking-luxury text-primary-foreground bg-accent px-4 py-2">
+                  Explore Dining →
+                </span>
+              </div>
+            </motion.div>
+          </Link>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative aspect-[4/3] overflow-hidden group"
-          >
-            <img
-              src={spaImage}
-              alt="Spa and wellness"
-              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
-            <div className="absolute bottom-8 left-8">
-              <p className="text-xs uppercase tracking-luxury text-primary-foreground/70 mb-2">
-                Wellness Sanctuary
-              </p>
-              <h3 className="font-serif text-3xl font-light text-primary-foreground">
-                Serenity Spa
-              </h3>
-            </div>
-          </motion.div>
+          <Link to="/spa">
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative aspect-[4/3] overflow-hidden group cursor-pointer"
+            >
+              <img
+                src={spaImage}
+                alt="Spa and wellness"
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+              <div className="absolute bottom-8 left-8">
+                <p className="text-xs uppercase tracking-luxury text-primary-foreground/70 mb-2">
+                  Wellness Sanctuary
+                </p>
+                <h3 className="font-serif text-3xl font-light text-primary-foreground">
+                  Serenity Spa
+                </h3>
+              </div>
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-primary/20">
+                <span className="text-xs uppercase tracking-luxury text-primary-foreground bg-accent px-4 py-2">
+                  Explore Spa →
+                </span>
+              </div>
+            </motion.div>
+          </Link>
         </div>
 
         {/* Amenities Grid */}

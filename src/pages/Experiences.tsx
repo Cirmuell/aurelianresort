@@ -1,47 +1,55 @@
 import { motion } from "framer-motion";
-import { Waves, Sun, Compass, Camera, Anchor, Fish, Palmtree, Sunrise } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Palmtree, Waves, Sun, Anchor } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import heroHotel from "@/assets/hero-hotel.jpg";
 
+// Experience images
+import poolImage from "@/assets/amenities/spa.jpg";
+import restaurantImage from "@/assets/amenities/restaurant.jpg";
+import penthouseImage from "@/assets/rooms/penthouse.jpg";
+import oceanViewImage from "@/assets/rooms/ocean-view.jpg";
+import luxurySuiteImage from "@/assets/rooms/luxury-suite.jpg";
+
 const Experiences = () => {
   const experiences = [
     {
-      icon: Waves,
+      image: poolImage,
       title: "Infinity Pools",
       description: "Three stunning oceanfront pools including our signature adults-only infinity pool overlooking the Indian Ocean.",
       features: ["Ocean View", "Poolside Service", "Sunset Deck"],
     },
     {
-      icon: Anchor,
-      title: "Water Sports",
-      description: "From paddleboarding to jet skiing, explore the crystal-clear waters with our comprehensive water sports program.",
-      features: ["Jet Ski", "Kayaking", "Parasailing"],
+      image: restaurantImage,
+      title: "Fine Dining",
+      description: "From Michelin-starred cuisine to beachside grills, savor world-class culinary experiences throughout your stay.",
+      features: ["5 Restaurants", "Private Dining", "Wine Cellar"],
     },
     {
-      icon: Fish,
+      image: penthouseImage,
       title: "Diving & Snorkeling",
       description: "Discover vibrant coral reefs and marine life with our PADI-certified diving center and guided snorkeling excursions.",
       features: ["PADI Certification", "Night Dives", "Marine Biologist Tours"],
     },
     {
-      icon: Sunrise,
+      image: oceanViewImage,
       title: "Sunrise Yoga",
       description: "Begin each day with oceanfront yoga sessions led by experienced instructors on our private beach platform.",
       features: ["Daily Classes", "Private Sessions", "Meditation"],
     },
     {
-      icon: Compass,
+      image: luxurySuiteImage,
       title: "Island Excursions",
       description: "Explore the Maldives with curated excursions to nearby islands, sandbanks, and local fishing villages.",
       features: ["Sandbank Picnics", "Sunset Cruises", "Dolphin Watching"],
     },
     {
-      icon: Camera,
-      title: "Photography Tours",
-      description: "Capture the beauty of the Maldives with our professional photography experiences and underwater camera rentals.",
-      features: ["Underwater Photography", "Sunset Shoots", "Drone Tours"],
+      image: heroHotel,
+      title: "Water Sports",
+      description: "From paddleboarding to jet skiing, explore the crystal-clear waters with our comprehensive water sports program.",
+      features: ["Jet Ski", "Kayaking", "Parasailing"],
     },
   ];
 
@@ -163,29 +171,35 @@ const Experiences = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group bg-card border border-border p-6 lg:p-8 hover:shadow-lg transition-all duration-300"
+                  className="group bg-card border border-border overflow-hidden hover:shadow-lg transition-all duration-300"
                 >
-                  <div className="w-12 h-12 mb-6 flex items-center justify-center border border-accent/30 group-hover:bg-accent group-hover:border-accent transition-all duration-300">
-                    <experience.icon size={20} className="text-accent group-hover:text-accent-foreground transition-colors" />
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img 
+                      src={experience.image} 
+                      alt={experience.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
                   
-                  <h3 className="font-serif text-xl lg:text-2xl font-light text-foreground mb-3">
-                    {experience.title}
-                  </h3>
-                  
-                  <p className="text-muted-foreground font-light text-sm leading-relaxed mb-6">
-                    {experience.description}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {experience.features.map((feature) => (
-                      <span
-                        key={feature}
-                        className="px-3 py-1 bg-secondary text-foreground text-xs rounded-full"
-                      >
-                        {feature}
-                      </span>
-                    ))}
+                  <div className="p-6 lg:p-8">
+                    <h3 className="font-serif text-xl lg:text-2xl font-light text-foreground mb-3">
+                      {experience.title}
+                    </h3>
+                    
+                    <p className="text-muted-foreground font-light text-sm leading-relaxed mb-6">
+                      {experience.description}
+                    </p>
+                    
+                    <div className="flex flex-wrap gap-2">
+                      {experience.features.map((feature) => (
+                        <span
+                          key={feature}
+                          className="px-3 py-1 bg-secondary text-foreground text-xs rounded-full"
+                        >
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -214,17 +228,19 @@ const Experiences = () => {
               Let our concierge team craft a personalized experience just for you.
               From private island picnics to underwater dining, we make dreams reality.
             </motion.p>
-            <motion.button
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
-            >
-              Contact Concierge
-            </motion.button>
+            <Link to="/#contact">
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
+              >
+                Contact Concierge
+              </motion.button>
+            </Link>
           </div>
         </section>
 
