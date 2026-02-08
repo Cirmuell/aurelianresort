@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Sparkles, Leaf, Droplets, Heart, Clock, Star } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
@@ -164,7 +165,7 @@ const Spa = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
-                        className="bg-card border border-border p-6 hover:shadow-lg transition-shadow"
+                        className="bg-card border border-border p-6 hover:shadow-lg transition-shadow group"
                       >
                         <div className="flex items-start justify-between mb-4">
                           <h4 className="font-serif text-lg font-light text-foreground">
@@ -177,9 +178,17 @@ const Spa = () => {
                         <p className="text-muted-foreground text-sm font-light mb-4">
                           {treatment.description}
                         </p>
-                        <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                          <Clock size={12} className="text-accent" />
-                          <span>{treatment.duration}</span>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-muted-foreground text-xs">
+                            <Clock size={12} className="text-accent" />
+                            <span>{treatment.duration}</span>
+                          </div>
+                          <Link 
+                            to="/#contact" 
+                            className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors opacity-0 group-hover:opacity-100"
+                          >
+                            Book Now →
+                          </Link>
                         </div>
                       </motion.div>
                     ))}
@@ -233,12 +242,16 @@ const Spa = () => {
                 transition={{ delay: 0.2 }}
                 className="flex flex-col sm:flex-row gap-4 justify-center"
               >
-                <button className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors">
-                  View Packages
-                </button>
-                <button className="px-10 py-4 border border-primary-foreground/30 text-primary-foreground text-xs font-medium uppercase tracking-luxury hover:bg-primary-foreground/10 transition-colors">
-                  Book Consultation
-                </button>
+                <Link to="/apartments">
+                  <button className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors">
+                    View Packages
+                  </button>
+                </Link>
+                <Link to="/#contact">
+                  <button className="px-10 py-4 border border-primary-foreground/30 text-primary-foreground text-xs font-medium uppercase tracking-luxury hover:bg-primary-foreground/10 transition-colors">
+                    Book Consultation
+                  </button>
+                </Link>
               </motion.div>
             </div>
           </div>

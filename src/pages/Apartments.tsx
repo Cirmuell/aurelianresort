@@ -8,6 +8,7 @@ import ApartmentGridCard from "@/components/apartments/ApartmentGridCard";
 import { supabase } from "@/integrations/supabase/client";
 import { SlidersHorizontal, Grid3X3, LayoutList } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import heroHotel from "@/assets/hero-hotel.jpg";
 
 interface Room {
   id: string;
@@ -52,31 +53,54 @@ const Apartments = () => {
       <CustomCursor />
       <Header />
 
-      <main className="pt-32 pb-24">
-        <div className="container mx-auto px-4 lg:px-8">
-          {/* Page Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16 lg:mb-24"
-          >
-            <div className="flex items-center justify-center gap-4 mb-6">
+      <main>
+        {/* Hero Section */}
+        <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
+          <div className="absolute inset-0">
+            <img
+              src={heroHotel}
+              alt="Luxury rooms and suites"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/40 to-primary/80" />
+          </div>
+
+          <div className="relative z-10 h-full flex flex-col justify-center items-center text-center container mx-auto px-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="flex items-center gap-4 mb-6"
+            >
               <div className="w-16 h-px bg-accent" />
-              <span className="text-xs uppercase tracking-luxury text-accent">
+              <span className="text-xs uppercase tracking-luxury text-primary-foreground/70">
                 Accommodations
               </span>
               <div className="w-16 h-px bg-accent" />
-            </div>
-            
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-foreground mb-6">
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="font-serif text-4xl sm:text-5xl lg:text-7xl font-light text-primary-foreground mb-6"
+            >
               Rooms & Suites
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-light">
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-primary-foreground/70 text-lg max-w-2xl font-light"
+            >
               Each of our sanctuaries is thoughtfully designed to offer the perfect blend
               of luxury, comfort, and breathtaking ocean views.
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
+        </section>
+
+        <div className="container mx-auto px-4 lg:px-8 py-16 lg:py-24">
 
           {/* Filters Bar */}
           <motion.div
@@ -146,7 +170,7 @@ const Apartments = () => {
               ))}
             </div>
           )}
-        </div>
+          </div>
       </main>
 
       <Footer />

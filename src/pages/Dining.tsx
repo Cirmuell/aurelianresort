@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Clock, MapPin, Phone, Utensils, Wine, Leaf } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Clock, Utensils, Wine, Leaf } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -184,9 +185,12 @@ const Dining = () => {
                       <p className="text-sm text-muted-foreground">
                         Dress Code: {restaurant.dress}
                       </p>
-                      <button className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors">
+                      <Link 
+                        to="/#contact" 
+                        className="text-xs uppercase tracking-luxury text-accent hover:text-accent/80 transition-colors"
+                      >
                         Reserve a Table →
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </motion.div>
@@ -216,17 +220,19 @@ const Dining = () => {
               Create unforgettable moments with bespoke private dining experiences
               tailored to your preferences.
             </motion.p>
-            <motion.button
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
-            >
-              Inquire Now
-            </motion.button>
+            <Link to="/#contact">
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
+              >
+                Inquire Now
+              </motion.button>
+            </Link>
           </div>
         </section>
       </main>

@@ -78,12 +78,12 @@ const Hero = () => {
         </motion.div>
 
         {/* Main Heading */}
-        <div className="overflow-hidden mb-4 sm:mb-6">
+        <div className="mb-4 sm:mb-6">
           <motion.h1
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8, ease: [0.65, 0, 0.35, 1] }}
-            className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light text-primary-foreground leading-[0.9] tracking-tight"
+            className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-primary-foreground leading-none tracking-tight"
           >
             Aurelian
           </motion.h1>
