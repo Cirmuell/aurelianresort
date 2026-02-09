@@ -265,7 +265,7 @@ const Spa = () => {
                   onClick={scrollToBooking}
                   className="px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors cursor-pointer"
                 >
-                  View Packages
+                  View Retreat Packages
                 </button>
                 <button 
                   onClick={scrollToBooking}
@@ -298,7 +298,7 @@ const Spa = () => {
 
         {/* Booking Form */}
         <div ref={bookingRef}>
-          <Contact />
+          <Contact formType="spa_booking" title="Book Your Treatment" />
         </div>
       </main>
 

@@ -256,7 +256,7 @@ const Dining = () => {
 
         {/* Reservation Form */}
         <div ref={reservationRef}>
-          <Contact />
+          <Contact formType="dining_reservation" title="Reserve a Table" />
         </div>
       </main>
 

@@ -14,6 +14,7 @@ import {
   MessageCircle,
   CheckSquare,
   Briefcase,
+  Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,6 +23,7 @@ import ViewingRequestsManager from "@/components/admin/ViewingRequestsManager";
 import UsersManager from "@/components/admin/UsersManager";
 import TestimonialsManager from "@/components/admin/TestimonialsManager";
 import AdminStats from "@/components/admin/AdminStats";
+import MessagesManager from "@/components/admin/MessagesManager";
 import CRMDashboard from "@/components/admin/crm/CRMDashboard";
 import LeadsManager from "@/components/admin/crm/LeadsManager";
 import PipelineView from "@/components/admin/crm/PipelineView";
@@ -75,6 +77,7 @@ const AdminDashboard = () => {
 
   const menuItems = [
     { id: "overview", label: "Overview", icon: BarChart3 },
+    { id: "messages", label: "Messages", icon: Mail },
     { id: "apartments", label: "Rooms & Suites", icon: Building2 },
     { id: "requests", label: "Reservations", icon: Calendar },
     { id: "users", label: "Guests", icon: Users },
@@ -82,10 +85,10 @@ const AdminDashboard = () => {
   ];
 
   const crmMenuItems = [
-    { id: "crm-dashboard", label: "CRM Dashboard", icon: Briefcase },
-    { id: "crm-leads", label: "Leads", icon: UserPlus },
-    { id: "crm-pipeline", label: "Pipeline", icon: GitBranch },
-    { id: "crm-interactions", label: "Interactions", icon: MessageCircle },
+    { id: "crm-dashboard", label: "Guest Relations", icon: Briefcase },
+    { id: "crm-leads", label: "Guest Inquiries", icon: UserPlus },
+    { id: "crm-pipeline", label: "Booking Pipeline", icon: GitBranch },
+    { id: "crm-interactions", label: "Communications", icon: MessageCircle },
     { id: "crm-tasks", label: "Tasks", icon: CheckSquare },
   ];
 
@@ -225,6 +228,7 @@ const AdminDashboard = () => {
           >
             {/* Property Management */}
             {activeTab === "overview" && <AdminStats />}
+            {activeTab === "messages" && <MessagesManager />}
             {activeTab === "apartments" && <ApartmentsManager />}
             {activeTab === "requests" && <ViewingRequestsManager />}
             {activeTab === "users" && <UsersManager />}
