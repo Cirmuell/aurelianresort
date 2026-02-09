@@ -1,7 +1,14 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import ContactForm, { ContactFormType } from "@/components/forms/ContactForm";
 
-const Contact = () => {
+interface ContactProps {
+  formType?: ContactFormType;
+  title?: string;
+  subtitle?: string;
+}
+
+const Contact = ({ formType = "inquiry", title, subtitle }: ContactProps) => {
   return (
     <section id="contact" className="py-24 lg:py-40 bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 lg:px-8">
@@ -28,9 +35,9 @@ const Contact = () => {
               transition={{ duration: 0.8, delay: 0.1 }}
               className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light mb-8"
             >
-              Begin Your
+              {title || "Begin Your"}
               <br />
-              <span className="text-accent">Journey</span>
+              <span className="text-accent">{title ? "" : "Journey"}</span>
             </motion.h2>
 
             <motion.p
@@ -40,8 +47,7 @@ const Contact = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-primary-foreground/70 text-lg mb-12 font-light leading-relaxed max-w-md"
             >
-              Our dedicated concierge team is available around the clock to assist 
-              with reservations, special requests, and personalized itineraries.
+              {subtitle || "Our dedicated concierge team is available around the clock to assist with reservations, special requests, and personalized itineraries."}
             </motion.p>
 
             {/* Contact Info */}
@@ -123,109 +129,7 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label 
-                    htmlFor="firstName" 
-                    className="block text-xs uppercase tracking-luxury text-primary-foreground/50 mb-3"
-                  >
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    id="firstName"
-                    className="w-full px-0 py-3 bg-transparent border-0 border-b border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/30 focus:outline-none focus:border-accent transition-colors font-light"
-                    placeholder="John"
-                  />
-                </div>
-                <div>
-                  <label 
-                    htmlFor="lastName" 
-                    className="block text-xs uppercase tracking-luxury text-primary-foreground/50 mb-3"
-                  >
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    className="w-full px-0 py-3 bg-transparent border-0 border-b border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/30 focus:outline-none focus:border-accent transition-colors font-light"
-                    placeholder="Doe"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label 
-                  htmlFor="email" 
-                  className="block text-xs uppercase tracking-luxury text-primary-foreground/50 mb-3"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  className="w-full px-0 py-3 bg-transparent border-0 border-b border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/30 focus:outline-none focus:border-accent transition-colors font-light"
-                  placeholder="john@example.com"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label 
-                    htmlFor="arrivalDate" 
-                    className="block text-xs uppercase tracking-luxury text-primary-foreground/50 mb-3"
-                  >
-                    Arrival Date
-                  </label>
-                  <input
-                    type="text"
-                    id="arrivalDate"
-                    className="w-full px-0 py-3 bg-transparent border-0 border-b border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/30 focus:outline-none focus:border-accent transition-colors font-light"
-                    placeholder="Select date"
-                  />
-                </div>
-                <div>
-                  <label 
-                    htmlFor="guests" 
-                    className="block text-xs uppercase tracking-luxury text-primary-foreground/50 mb-3"
-                  >
-                    Guests
-                  </label>
-                  <input
-                    type="text"
-                    id="guests"
-                    className="w-full px-0 py-3 bg-transparent border-0 border-b border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/30 focus:outline-none focus:border-accent transition-colors font-light"
-                    placeholder="2 Adults"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label 
-                  htmlFor="message" 
-                  className="block text-xs uppercase tracking-luxury text-primary-foreground/50 mb-3"
-                >
-                  Special Requests
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  className="w-full px-0 py-3 bg-transparent border-0 border-b border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/30 focus:outline-none focus:border-accent transition-colors resize-none font-light"
-                  placeholder="Tell us about your ideal stay..."
-                />
-              </div>
-
-              <motion.button
-                type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors mt-6"
-              >
-                Send Inquiry
-                <ArrowRight size={16} />
-              </motion.button>
-            </form>
+            <ContactForm type={formType} />
           </motion.div>
         </div>
       </div>

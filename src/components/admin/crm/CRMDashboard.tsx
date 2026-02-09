@@ -84,9 +84,9 @@ const CRMDashboard = () => {
     <div className="space-y-6">
       <div>
         <h2 className="font-serif text-2xl lg:text-3xl font-medium text-foreground">
-          CRM Dashboard
+          Guest Relations
         </h2>
-        <p className="text-muted-foreground">Overview of your sales and customer relations</p>
+        <p className="text-muted-foreground">Overview of guest inquiries and booking pipeline</p>
       </div>
 
       {/* Key Metrics */}
@@ -98,7 +98,7 @@ const CRMDashboard = () => {
         >
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Leads</CardTitle>
+              <CardTitle className="text-sm font-medium">Total Inquiries</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -121,13 +121,13 @@ const CRMDashboard = () => {
         >
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Conversion Rate</CardTitle>
+              <CardTitle className="text-sm font-medium">Booking Rate</CardTitle>
               <Target className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{conversionRate}%</div>
               <p className="text-xs text-muted-foreground">
-                {convertedLeads} converted, {lostLeads} lost
+                {convertedLeads} booked, {lostLeads} cancelled
               </p>
             </CardContent>
           </Card>
@@ -140,7 +140,7 @@ const CRMDashboard = () => {
         >
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Pipeline Value</CardTitle>
+              <CardTitle className="text-sm font-medium">Revenue Potential</CardTitle>
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -148,7 +148,7 @@ const CRMDashboard = () => {
                 ${totalPipelineValue.toLocaleString()}
               </div>
               <p className="text-xs text-muted-foreground">
-                {activeLeads} active leads
+                {activeLeads} active inquiries
               </p>
             </CardContent>
           </Card>
@@ -190,7 +190,7 @@ const CRMDashboard = () => {
         >
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Lead Status Distribution</CardTitle>
+              <CardTitle className="text-lg">Inquiry Status Distribution</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -217,7 +217,7 @@ const CRMDashboard = () => {
                     </div>
                   ))}
                 {statusDistribution.every((s) => s.count === 0) && (
-                  <p className="text-muted-foreground text-center py-4">No leads yet</p>
+                  <p className="text-muted-foreground text-center py-4">No inquiries yet</p>
                 )}
               </div>
             </CardContent>
@@ -239,13 +239,13 @@ const CRMDashboard = () => {
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
-                  <span className="text-sm text-muted-foreground">Viewing Scheduled</span>
+                  <span className="text-sm text-muted-foreground">Viewings Scheduled</span>
                   <span className="font-bold">
                     {leads.filter((l) => l.status === "viewing_scheduled").length}
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
-                  <span className="text-sm text-muted-foreground">Applications Pending</span>
+                  <span className="text-sm text-muted-foreground">Pending Confirmations</span>
                   <span className="font-bold">
                     {leads.filter((l) => l.status === "application_submitted").length}
                   </span>
@@ -277,11 +277,11 @@ const CRMDashboard = () => {
       >
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Recent Leads</CardTitle>
+            <CardTitle className="text-lg">Recent Guest Inquiries</CardTitle>
           </CardHeader>
           <CardContent>
             {leads.length === 0 ? (
-              <p className="text-muted-foreground text-center py-4">No leads yet</p>
+              <p className="text-muted-foreground text-center py-4">No guest inquiries yet</p>
             ) : (
               <div className="space-y-3">
                 {leads.slice(0, 5).map((lead) => (

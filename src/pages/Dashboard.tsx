@@ -461,7 +461,7 @@ const Dashboard = () => {
                         </span>
                       </div>
                       <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-                        <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2 text-muted-foreground text-xs sm:text-sm">
                           <span>
                             {new Date(request.preferred_date).toLocaleDateString(
                               "en-US",
@@ -474,16 +474,27 @@ const Dashboard = () => {
                           </span>
                           <span>{request.preferred_time}</span>
                         </div>
-                        {request.status === "pending" && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => cancelRequest(request.id)}
-                            className="self-start"
-                          >
-                            Cancel Request
-                          </Button>
-                        )}
+                        <div className="flex items-center gap-2 flex-shrink-0">
+                          {request.status === "confirmed" && (
+                            <Button
+                              size="sm"
+                              onClick={() => navigate(`/apartments/${request.apartment.slug}`)}
+                              className="bg-accent text-accent-foreground hover:bg-accent/90"
+                            >
+                              Proceed to Payment
+                            </Button>
+                          )}
+                          {request.status === "pending" && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => cancelRequest(request.id)}
+                              className="self-start"
+                            >
+                              Cancel Request
+                            </Button>
+                          )}
+                        </div>
                       </div>
                     </motion.div>
                   ))}

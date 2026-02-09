@@ -215,6 +215,69 @@ export type Database = {
           },
         ]
       }
+      messages: {
+        Row: {
+          arrival_date: string | null
+          budget: string | null
+          created_at: string
+          departure_date: string | null
+          email: string
+          first_name: string
+          guests: number | null
+          id: string
+          last_name: string
+          message: string | null
+          occasion: string | null
+          party_size: number | null
+          phone: string | null
+          preferred_time: string | null
+          status: string
+          treatment: string | null
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          arrival_date?: string | null
+          budget?: string | null
+          created_at?: string
+          departure_date?: string | null
+          email: string
+          first_name: string
+          guests?: number | null
+          id?: string
+          last_name: string
+          message?: string | null
+          occasion?: string | null
+          party_size?: number | null
+          phone?: string | null
+          preferred_time?: string | null
+          status?: string
+          treatment?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          arrival_date?: string | null
+          budget?: string | null
+          created_at?: string
+          departure_date?: string | null
+          email?: string
+          first_name?: string
+          guests?: number | null
+          id?: string
+          last_name?: string
+          message?: string | null
+          occasion?: string | null
+          party_size?: number | null
+          phone?: string | null
+          preferred_time?: string | null
+          status?: string
+          treatment?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
