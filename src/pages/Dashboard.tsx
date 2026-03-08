@@ -146,7 +146,7 @@ const Dashboard = () => {
         preferred_date,
         preferred_time,
         status,
-        apartment:apartments(id, title, slug, location)
+        apartment:apartments(id, title, slug, location, price_monthly)
       `)
       .eq("user_id", userId)
       .order("created_at", { ascending: false });
