@@ -36,6 +36,7 @@ interface ViewingRequest {
     title: string;
     slug: string;
     location: string;
+    price_monthly: number;
   };
 }
 
