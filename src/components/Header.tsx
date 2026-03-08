@@ -277,7 +277,17 @@ const Header = () => {
           </div>
         </motion.div>
       )}
-    </motion.header>
+
+      {/* Fixed Reserve Button at Bottom of Screen - Mobile Only */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 p-4 pb-safe bg-background/95 backdrop-blur-xl border-t border-border">
+        <button
+          onClick={() => handleNavClick("/#contact")}
+          className="w-full py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury"
+        >
+          Reserve Now
+        </button>
+      </div>
+    </>
   );
 };
 
