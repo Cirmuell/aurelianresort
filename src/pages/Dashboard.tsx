@@ -482,9 +482,13 @@ const Dashboard = () => {
                           {request.status === "confirmed" && (
                             <Button
                               size="sm"
-                              onClick={() => navigate(`/apartments/${request.apartment.slug}`)}
+                              onClick={() => {
+                                setPaymentRequest(request);
+                                setPaymentOpen(true);
+                              }}
                               className="bg-accent text-accent-foreground hover:bg-accent/90"
                             >
+                              <CreditCard size={14} className="mr-1" />
                               Proceed to Payment
                             </Button>
                           )}
