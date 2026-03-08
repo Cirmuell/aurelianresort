@@ -698,6 +698,27 @@ const Dashboard = () => {
       </main>
 
       <Footer />
+
+      {paymentRequest && (
+        <PaymentDialog
+          open={paymentOpen}
+          onOpenChange={setPaymentOpen}
+          apartmentTitle={paymentRequest.apartment.title}
+          amount={paymentRequest.apartment.price_monthly}
+          onPaymentComplete={() => {
+            setViewingRequests((prev) =>
+              prev.map((r) =>
+                r.id === paymentRequest.id ? { ...r, status: "completed" } : r
+              )
+            );
+            setPaymentRequest(null);
+            toast({
+              title: "Payment confirmed",
+              description: "Your reservation is now complete!",
+            });
+          }}
+        />
+      )}
     </div>
   );
 };
