@@ -162,16 +162,6 @@ const Header = () => {
               </Button>
             )}
 
-            <div className={`w-px h-6 ${isScrolled ? "bg-border" : "bg-primary-foreground/20"}`} />
-
-            <motion.button
-              onClick={() => handleNavClick("/#contact")}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
-            >
-              Reserve Now
-            </motion.button>
           </div>
 
           {/* Mobile Menu Toggle */}
