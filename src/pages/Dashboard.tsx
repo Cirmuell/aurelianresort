@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Heart, Calendar, User, LogOut, Trash2, Pencil, X, Check, MapPin } from "lucide-react";
+import { Heart, Calendar, User, LogOut, Trash2, Pencil, X, Check, MapPin, CreditCard } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import PaymentDialog from "@/components/PaymentDialog";
 
 interface Favorite {
   id: string;
@@ -35,6 +36,7 @@ interface ViewingRequest {
     title: string;
     slug: string;
     location: string;
+    price_monthly: number;
   };
 }
 
@@ -73,6 +75,8 @@ const Dashboard = () => {
     budget_max: "",
   });
   const [saving, setSaving] = useState(false);
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const [paymentRequest, setPaymentRequest] = useState<ViewingRequest | null>(null);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -142,7 +146,7 @@ const Dashboard = () => {
         preferred_date,
         preferred_time,
         status,
-        apartment:apartments(id, title, slug, location)
+        apartment:apartments(id, title, slug, location, price_monthly)
       `)
       .eq("user_id", userId)
       .order("created_at", { ascending: false });
@@ -478,9 +482,13 @@ const Dashboard = () => {
                           {request.status === "confirmed" && (
                             <Button
                               size="sm"
-                              onClick={() => navigate(`/apartments/${request.apartment.slug}`)}
+                              onClick={() => {
+                                setPaymentRequest(request);
+                                setPaymentOpen(true);
+                              }}
                               className="bg-accent text-accent-foreground hover:bg-accent/90"
                             >
+                              <CreditCard size={14} className="mr-1" />
                               Proceed to Payment
                             </Button>
                           )}
@@ -690,6 +698,27 @@ const Dashboard = () => {
       </main>
 
       <Footer />
+
+      {paymentRequest && (
+        <PaymentDialog
+          open={paymentOpen}
+          onOpenChange={setPaymentOpen}
+          apartmentTitle={paymentRequest.apartment.title}
+          amount={paymentRequest.apartment.price_monthly}
+          onPaymentComplete={() => {
+            setViewingRequests((prev) =>
+              prev.map((r) =>
+                r.id === paymentRequest.id ? { ...r, status: "completed" } : r
+              )
+            );
+            setPaymentRequest(null);
+            toast({
+              title: "Payment confirmed",
+              description: "Your reservation is now complete!",
+            });
+          }}
+        />
+      )}
     </div>
   );
 };
