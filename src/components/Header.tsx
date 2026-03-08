@@ -278,6 +278,7 @@ const Header = () => {
           </div>
         </motion.div>
       )}
+    </motion.header>
 
       {/* Fixed Reserve Button at Bottom of Screen - Mobile Only */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 p-4 pb-safe bg-background/95 backdrop-blur-xl border-t border-border">
