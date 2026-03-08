@@ -76,6 +76,7 @@ const Header = () => {
   };
 
   return (
+    <>
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -162,16 +163,6 @@ const Header = () => {
               </Button>
             )}
 
-            <div className={`w-px h-6 ${isScrolled ? "bg-border" : "bg-primary-foreground/20"}`} />
-
-            <motion.button
-              onClick={() => handleNavClick("/#contact")}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-3 bg-accent text-accent-foreground text-xs font-medium uppercase tracking-luxury hover:bg-accent/90 transition-colors"
-            >
-              Reserve Now
-            </motion.button>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -288,6 +279,17 @@ const Header = () => {
         </motion.div>
       )}
     </motion.header>
+
+      {/* Fixed Reserve Button at Bottom of Screen - Mobile Only */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 p-4 pb-safe bg-background/95 backdrop-blur-xl border-t border-border">
+        <button
+          onClick={() => handleNavClick("/#contact")}
+          className="w-full py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury"
+        >
+          Reserve Now
+        </button>
+      </div>
+    </>
   );
 };
 
