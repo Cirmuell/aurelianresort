@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Heart, Calendar, User, LogOut, Trash2, Pencil, X, Check, MapPin } from "lucide-react";
+import { Heart, Calendar, User, LogOut, Trash2, Pencil, X, Check, MapPin, CreditCard } from "lucide-react";
 import CustomCursor from "@/components/CustomCursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
