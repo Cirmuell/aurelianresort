@@ -177,8 +177,10 @@ const Header = () => {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`lg:hidden p-2 transition-colors ${
-              isScrolled ? "text-foreground" : "text-primary-foreground"
+            className={`lg:hidden p-2 rounded-md transition-colors ${
+              isScrolled 
+                ? "text-foreground bg-muted/60" 
+                : "text-primary-foreground bg-primary/30 backdrop-blur-sm"
             }`}
             aria-label="Toggle menu"
           >
