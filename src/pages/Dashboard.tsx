@@ -75,6 +75,8 @@ const Dashboard = () => {
     budget_max: "",
   });
   const [saving, setSaving] = useState(false);
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const [paymentRequest, setPaymentRequest] = useState<ViewingRequest | null>(null);
 
   useEffect(() => {
     const checkAuth = async () => {
