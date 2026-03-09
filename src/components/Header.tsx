@@ -56,6 +56,10 @@ const Header = () => {
   ];
 
   const isHomePage = location.pathname === "/";
+  
+  // Pages that have hero sections with dark backgrounds
+  const hasHero = ["/", "/experiences", "/dining", "/spa"].includes(location.pathname);
+  const showTransparent = hasHero && !isScrolled;
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
@@ -81,9 +85,9 @@ const Header = () => {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-        isScrolled
-          ? "bg-background backdrop-blur-xl shadow-sm py-3"
-          : "bg-transparent py-6"
+        showTransparent
+          ? "bg-transparent py-6"
+          : "bg-background backdrop-blur-xl shadow-sm py-3"
       }`}
     >
       <nav className="container mx-auto px-4 lg:px-8">
@@ -92,7 +96,7 @@ const Header = () => {
           <Link
             to="/"
             className={`font-serif text-2xl lg:text-3xl font-light tracking-wide transition-colors duration-300 ${
-              isScrolled ? "text-foreground" : "text-primary-foreground"
+              showTransparent ? "text-primary-foreground" : "text-foreground"
             }`}
           >
             Aurelian
@@ -105,9 +109,9 @@ const Header = () => {
                 key={item.label}
                 onClick={() => handleNavClick(item.href)}
                 className={`link-underline text-xs font-medium uppercase tracking-luxury transition-colors ${
-                  isScrolled 
-                    ? "text-muted-foreground hover:text-foreground" 
-                    : "text-primary-foreground/80 hover:text-primary-foreground"
+                  showTransparent 
+                    ? "text-primary-foreground/80 hover:text-primary-foreground" 
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {item.label}
@@ -124,9 +128,9 @@ const Header = () => {
                     variant="ghost" 
                     size="icon" 
                     className={`rounded-full transition-colors ${
-                      isScrolled 
-                        ? "text-foreground hover:bg-muted" 
-                        : "text-primary-foreground hover:bg-primary-foreground/10"
+                      showTransparent 
+                        ? "text-primary-foreground hover:bg-primary-foreground/10" 
+                        : "text-foreground hover:bg-muted"
                     }`}
                   >
                     <User size={18} />
@@ -153,16 +157,16 @@ const Header = () => {
                 variant="ghost"
                 onClick={() => navigate("/auth")}
                 className={`text-xs uppercase tracking-luxury transition-colors ${
-                  isScrolled 
-                    ? "text-foreground hover:bg-muted" 
-                    : "text-primary-foreground hover:bg-primary-foreground/10"
+                  showTransparent 
+                    ? "text-primary-foreground hover:bg-primary-foreground/10" 
+                    : "text-foreground hover:bg-muted"
                 }`}
               >
                 Sign In
               </Button>
             )}
 
-            <div className={`w-px h-6 ${isScrolled ? "bg-border" : "bg-primary-foreground/20"}`} />
+            <div className={`w-px h-6 ${showTransparent ? "bg-primary-foreground/20" : "bg-border"}`} />
 
             <motion.button
               onClick={() => handleNavClick("/#contact")}
@@ -178,9 +182,9 @@ const Header = () => {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className={`lg:hidden p-2 rounded-md transition-colors ${
-              isScrolled 
-                ? "text-foreground bg-muted shadow-sm" 
-                : "text-primary-foreground bg-primary/30 backdrop-blur-sm"
+              showTransparent 
+                ? "text-primary-foreground bg-primary/30 backdrop-blur-sm" 
+                : "text-foreground bg-muted shadow-sm"
             }`}
             aria-label="Toggle menu"
           >
