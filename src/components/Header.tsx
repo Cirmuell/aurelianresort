@@ -183,7 +183,7 @@ const Header = () => {
             onClick={() => setIsOpen(!isOpen)}
             className={`lg:hidden p-2 rounded-md transition-colors ${
               showTransparent 
-                ? "text-primary-foreground bg-primary/30 backdrop-blur-sm" 
+                ? "text-primary-foreground bg-black/40 backdrop-blur-md" 
                 : "text-foreground bg-muted shadow-sm"
             }`}
             aria-label="Toggle menu"
