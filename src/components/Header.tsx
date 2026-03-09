@@ -56,6 +56,10 @@ const Header = () => {
   ];
 
   const isHomePage = location.pathname === "/";
+  
+  // Pages that have hero sections with dark backgrounds
+  const hasHero = ["/", "/experiences", "/dining", "/spa"].includes(location.pathname);
+  const showTransparent = hasHero && !isScrolled;
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
