@@ -216,8 +216,7 @@ const Header = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden fixed inset-0 z-[60]"
-            style={{ backgroundColor: 'hsl(var(--primary))' }}
+            className="lg:hidden fixed inset-0 z-[60] bg-primary/80 backdrop-blur-2xl backdrop-saturate-150"
           >
             {/* Close Button */}
             <div className="absolute top-4 right-4 z-10">
@@ -290,25 +289,20 @@ const Header = () => {
                   </motion.button>
                 )}
               </nav>
-
-              {/* Fixed Reserve Button at Bottom Center */}
-              <motion.div
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="flex justify-center pb-safe"
-              >
-                <button
-                  onClick={() => handleNavClick("/#contact")}
-                  className="px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none"
-                >
-                  Reserve Now
-                </button>
-              </motion.div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Sticky Reserve Now button — mobile only, always visible */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[70] flex justify-center p-4 pb-safe pointer-events-none">
+        <button
+          onClick={() => handleNavClick("/#contact")}
+          className="pointer-events-auto px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none shadow-lg"
+        >
+          Reserve Now
+        </button>
+      </div>
     </>
   );
 };
