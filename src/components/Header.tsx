@@ -16,15 +16,20 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showReserve, setShowReserve] = useState(true);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 50);
+      setShowReserve(currentY <= 50 || currentY < lastScrollY);
+      lastScrollY = currentY;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -294,8 +299,8 @@ const Header = () => {
         )}
       </AnimatePresence>
 
-      {/* Sticky Reserve Now button — mobile only, always visible */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[70] flex justify-center p-4 pb-safe pointer-events-none">
+      {/* Sticky Reserve Now button — mobile only, hides on scroll down */}
+      <div className={`lg:hidden fixed bottom-0 left-0 right-0 z-[70] flex justify-center p-4 pb-safe pointer-events-none transition-transform duration-300 ${showReserve ? 'translate-y-0' : 'translate-y-full'}`}>
         <button
           onClick={() => handleNavClick("/#contact")}
           className="pointer-events-auto px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none shadow-lg"
