@@ -16,6 +16,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showReserve, setShowReserve] = useState(true);
   const navigate = useNavigate();
   const location = useLocation();
 
