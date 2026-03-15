@@ -205,105 +205,109 @@ const Header = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="lg:hidden fixed inset-0 z-50 bg-primary backdrop-blur-xl"
-        >
-          {/* Close Button */}
-          <div className="absolute top-4 right-4 z-10">
-            <button
-              onClick={() => setIsOpen(false)}
-              className="p-2 text-primary-foreground"
-              aria-label="Close menu"
-            >
-              <X size={28} />
-            </button>
-          </div>
+    </motion.header>
 
-          <div className="h-full flex flex-col px-6 pt-20 pb-8">
-            {/* Nav Links */}
-            <nav className="flex-1 flex flex-col justify-center gap-6">
-              {navItems.map((item, index) => (
-                <motion.button
-                  key={item.label}
-                  initial={{ x: -30, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.1 + index * 0.05 }}
-                  onClick={() => handleNavClick(item.href)}
-                  className="text-2xl font-serif font-light text-primary-foreground text-left tracking-wide hover:text-accent transition-colors"
-                >
-                  {item.label}
-                </motion.button>
-              ))}
+      {/* Mobile Menu Overlay — rendered outside motion.header to avoid transform stacking context issues */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="lg:hidden fixed inset-0 z-[60]"
+            style={{ backgroundColor: 'hsl(var(--primary))' }}
+          >
+            {/* Close Button */}
+            <div className="absolute top-4 right-4 z-10">
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-2 text-primary-foreground"
+                aria-label="Close menu"
+              >
+                <X size={28} />
+              </button>
+            </div>
 
-              <div className="h-px bg-primary-foreground/20 my-4" />
+            <div className="h-full flex flex-col px-6 pt-20 pb-8">
+              {/* Nav Links */}
+              <nav className="flex-1 flex flex-col justify-center gap-6">
+                {navItems.map((item, index) => (
+                  <motion.button
+                    key={item.label}
+                    initial={{ x: -30, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: 0.1 + index * 0.05 }}
+                    onClick={() => handleNavClick(item.href)}
+                    className="text-2xl font-serif font-light text-primary-foreground text-left tracking-wide hover:text-accent transition-colors"
+                  >
+                    {item.label}
+                  </motion.button>
+                ))}
 
-              {user ? (
-                <>
+                <div className="h-px bg-primary-foreground/20 my-4" />
+
+                {user ? (
+                  <>
+                    <motion.button
+                      initial={{ x: -30, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: 0.4 }}
+                      onClick={() => {
+                        setIsOpen(false);
+                        navigate("/dashboard");
+                      }}
+                      className="text-xl font-serif font-light text-primary-foreground text-left hover:text-accent transition-colors"
+                    >
+                      My Reservations
+                    </motion.button>
+                    <motion.button
+                      initial={{ x: -30, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: 0.45 }}
+                      onClick={() => {
+                        setIsOpen(false);
+                        handleSignOut();
+                      }}
+                      className="text-xl font-serif font-light text-primary-foreground/60 text-left hover:text-accent transition-colors"
+                    >
+                      Sign Out
+                    </motion.button>
+                  </>
+                ) : (
                   <motion.button
                     initial={{ x: -30, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: 0.4 }}
                     onClick={() => {
                       setIsOpen(false);
-                      navigate("/dashboard");
+                      navigate("/auth");
                     }}
                     className="text-xl font-serif font-light text-primary-foreground text-left hover:text-accent transition-colors"
                   >
-                    My Reservations
+                    Sign In
                   </motion.button>
-                  <motion.button
-                    initial={{ x: -30, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.45 }}
-                    onClick={() => {
-                      setIsOpen(false);
-                      handleSignOut();
-                    }}
-                    className="text-xl font-serif font-light text-primary-foreground/60 text-left hover:text-accent transition-colors"
-                  >
-                    Sign Out
-                  </motion.button>
-                </>
-              ) : (
-                <motion.button
-                  initial={{ x: -30, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.4 }}
-                  onClick={() => {
-                    setIsOpen(false);
-                    navigate("/auth");
-                  }}
-                  className="text-xl font-serif font-light text-primary-foreground text-left hover:text-accent transition-colors"
-                >
-                  Sign In
-                </motion.button>
-              )}
-            </nav>
+                )}
+              </nav>
 
-            {/* Fixed Reserve Button at Bottom Center */}
-            <motion.div
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="flex justify-center pb-safe"
-            >
-              <button
-                onClick={() => handleNavClick("/#contact")}
-                className="px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none"
+              {/* Fixed Reserve Button at Bottom Center */}
+              <motion.div
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="flex justify-center pb-safe"
               >
-                Reserve Now
-              </button>
-            </motion.div>
-          </div>
-        </motion.div>
-      )}
-    </motion.header>
+                <button
+                  onClick={() => handleNavClick("/#contact")}
+                  className="px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none"
+                >
+                  Reserve Now
+                </button>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
   );
 };
 
