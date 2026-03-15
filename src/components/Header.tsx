@@ -200,7 +200,7 @@ const Header = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="lg:hidden fixed inset-0 z-50 bg-primary/98 backdrop-blur-xl"
+          className="lg:hidden fixed inset-0 z-50 bg-primary backdrop-blur-xl"
         >
           {/* Close Button */}
           <div className="absolute top-4 right-4 z-10">
