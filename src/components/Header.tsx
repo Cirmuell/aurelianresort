@@ -309,6 +309,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
+    </>
   );
 };
 
