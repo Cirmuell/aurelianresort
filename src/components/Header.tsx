@@ -299,8 +299,8 @@ const Header = () => {
         )}
       </AnimatePresence>
 
-      {/* Sticky Reserve Now button — mobile only, always visible */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[70] flex justify-center p-4 pb-safe pointer-events-none">
+      {/* Sticky Reserve Now button — mobile only, hides on scroll down */}
+      <div className={`lg:hidden fixed bottom-0 left-0 right-0 z-[70] flex justify-center p-4 pb-safe pointer-events-none transition-transform duration-300 ${showReserve ? 'translate-y-0' : 'translate-y-full'}`}>
         <button
           onClick={() => handleNavClick("/#contact")}
           className="pointer-events-auto px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none shadow-lg"
