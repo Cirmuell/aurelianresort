@@ -4,6 +4,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, User, Heart, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import aurelianLogo from "@/assets/aurelian-logo.webp";
+import aurelianLogoDark from "@/assets/aurelian-logo-dark.webp";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -114,9 +115,9 @@ const Header = () => {
           {/* Logo */}
           <Link to="/">
             <img
-              src={aurelianLogo}
+              src={showTransparent ? aurelianLogo : aurelianLogoDark}
               alt="Aurelian Resort & Spa"
-              className="h-10 lg:h-12 w-auto"
+              className="h-10 lg:h-12 w-auto transition-opacity duration-300"
             />
           </Link>
 
