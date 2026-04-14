@@ -303,7 +303,7 @@ const Header = () => {
       <div className={`lg:hidden fixed bottom-0 left-0 right-0 z-[70] flex justify-center p-4 pb-safe pointer-events-none transition-transform duration-300 ${showReserve ? 'translate-y-0' : 'translate-y-full'}`}>
         <button
           onClick={() => handleNavClick("/#contact")}
-          className="pointer-events-auto px-12 py-4 bg-accent text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none shadow-lg"
+          className="pointer-events-auto px-12 py-4 bg-accent/90 backdrop-blur-md border border-accent-foreground/10 text-accent-foreground font-medium text-sm uppercase tracking-luxury rounded-none shadow-[0_-4px_20px_rgba(0,0,0,0.15)]"
         >
           Reserve Now
         </button>
