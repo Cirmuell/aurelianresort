@@ -1,13 +1,22 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowDown, Calendar, Users } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowDown, Calendar as CalendarIcon, Users, Minus, Plus } from "lucide-react";
+import { format } from "date-fns";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 
 // Import the hero image
 import heroHotel from "@/assets/hero-hotel.jpg";
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
+  const [checkIn, setCheckIn] = useState<Date | undefined>();
+  const [checkOut, setCheckOut] = useState<Date | undefined>();
+  const [guests, setGuests] = useState(2);
+  const [guestsOpen, setGuestsOpen] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
