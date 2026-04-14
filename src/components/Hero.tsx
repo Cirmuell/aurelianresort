@@ -14,7 +14,9 @@ const Hero = () => {
   const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
   const [checkIn, setCheckIn] = useState<Date | undefined>();
+  const [checkInOpen, setCheckInOpen] = useState(false);
   const [checkOut, setCheckOut] = useState<Date | undefined>();
+  const [checkOutOpen, setCheckOutOpen] = useState(false);
   const [guests, setGuests] = useState(2);
   const [guestsOpen, setGuestsOpen] = useState(false);
 
@@ -133,7 +135,7 @@ const Hero = () => {
           <div className="backdrop-blur-xl bg-background/10 border border-primary-foreground/10 rounded-sm p-3 sm:p-4 lg:p-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
               {/* Check In */}
-              <Popover>
+              <Popover open={checkInOpen} onOpenChange={setCheckInOpen}>
                 <PopoverTrigger asChild>
                   <button className="text-left cursor-pointer">
                     <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block pointer-events-none">
@@ -151,15 +153,16 @@ const Hero = () => {
                   <Calendar
                     mode="single"
                     selected={checkIn}
-                    onSelect={setCheckIn}
+                    onSelect={(date) => { setCheckIn(date); setCheckInOpen(false); }}
                     disabled={(date) => date < new Date()}
                     initialFocus
+                    className="p-3 pointer-events-auto"
                   />
                 </PopoverContent>
               </Popover>
 
               {/* Check Out */}
-              <Popover>
+              <Popover open={checkOutOpen} onOpenChange={setCheckOutOpen}>
                 <PopoverTrigger asChild>
                   <button className="text-left cursor-pointer">
                     <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block pointer-events-none">
@@ -177,9 +180,10 @@ const Hero = () => {
                   <Calendar
                     mode="single"
                     selected={checkOut}
-                    onSelect={setCheckOut}
+                    onSelect={(date) => { setCheckOut(date); setCheckOutOpen(false); }}
                     disabled={(date) => date < (checkIn || new Date())}
                     initialFocus
+                    className="p-3 pointer-events-auto"
                   />
                 </PopoverContent>
               </Popover>
@@ -225,7 +229,13 @@ const Hero = () => {
                 whileTap={{ scale: 0.98 }}
                 onHoverStart={() => setIsHovered(true)}
                 onHoverEnd={() => setIsHovered(false)}
-                onClick={() => navigate("/apartments")}
+                onClick={() => {
+                  const params = new URLSearchParams();
+                  if (checkIn) params.set("checkIn", format(checkIn, "yyyy-MM-dd"));
+                  if (checkOut) params.set("checkOut", format(checkOut, "yyyy-MM-dd"));
+                  params.set("guests", String(guests));
+                  navigate(`/apartments?${params.toString()}`);
+                }}
                 className="col-span-2 lg:col-span-1 w-full h-12 sm:h-full sm:min-h-[52px] bg-accent text-accent-foreground font-medium text-xs sm:text-sm uppercase tracking-luxury transition-all duration-500 hover:bg-accent/90 flex items-center justify-center gap-2"
               >
                 Check Availability
