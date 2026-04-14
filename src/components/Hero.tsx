@@ -1,13 +1,22 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowDown, Calendar, Users } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowDown, Calendar as CalendarIcon, Users, Minus, Plus } from "lucide-react";
+import { format } from "date-fns";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
 
 // Import the hero image
 import heroHotel from "@/assets/hero-hotel.jpg";
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
+  const [checkIn, setCheckIn] = useState<Date | undefined>();
+  const [checkOut, setCheckOut] = useState<Date | undefined>();
+  const [guests, setGuests] = useState(2);
+  const [guestsOpen, setGuestsOpen] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -124,37 +133,91 @@ const Hero = () => {
           <div className="backdrop-blur-xl bg-background/10 border border-primary-foreground/10 rounded-sm p-3 sm:p-4 lg:p-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
               {/* Check In */}
-              <div className="text-left">
-                <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block">
-                  Check In
-                </label>
-                <div className="flex items-center gap-2 text-primary-foreground">
-                  <Calendar size={14} className="text-accent sm:w-[18px] sm:h-[18px]" />
-                  <span className="font-light text-sm sm:text-base">Select Date</span>
-                </div>
-              </div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button className="text-left cursor-pointer">
+                    <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block pointer-events-none">
+                      Check In
+                    </label>
+                    <div className="flex items-center gap-2 text-primary-foreground">
+                      <CalendarIcon size={14} className="text-accent sm:w-[18px] sm:h-[18px]" />
+                      <span className="font-light text-sm sm:text-base">
+                        {checkIn ? format(checkIn, "MMM d, yyyy") : "Select Date"}
+                      </span>
+                    </div>
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkIn}
+                    onSelect={setCheckIn}
+                    disabled={(date) => date < new Date()}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
 
               {/* Check Out */}
-              <div className="text-left">
-                <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block">
-                  Check Out
-                </label>
-                <div className="flex items-center gap-2 text-primary-foreground">
-                  <Calendar size={14} className="text-accent sm:w-[18px] sm:h-[18px]" />
-                  <span className="font-light text-sm sm:text-base">Select Date</span>
-                </div>
-              </div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button className="text-left cursor-pointer">
+                    <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block pointer-events-none">
+                      Check Out
+                    </label>
+                    <div className="flex items-center gap-2 text-primary-foreground">
+                      <CalendarIcon size={14} className="text-accent sm:w-[18px] sm:h-[18px]" />
+                      <span className="font-light text-sm sm:text-base">
+                        {checkOut ? format(checkOut, "MMM d, yyyy") : "Select Date"}
+                      </span>
+                    </div>
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={checkOut}
+                    onSelect={setCheckOut}
+                    disabled={(date) => date < (checkIn || new Date())}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
 
               {/* Guests */}
-              <div className="text-left">
-                <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block">
-                  Guests
-                </label>
-                <div className="flex items-center gap-2 text-primary-foreground">
-                  <Users size={14} className="text-accent sm:w-[18px] sm:h-[18px]" />
-                  <span className="font-light text-sm sm:text-base">2 Adults</span>
-                </div>
-              </div>
+              <Popover open={guestsOpen} onOpenChange={setGuestsOpen}>
+                <PopoverTrigger asChild>
+                  <button className="text-left cursor-pointer">
+                    <label className="text-[10px] sm:text-xs uppercase tracking-luxury text-primary-foreground/50 mb-1 sm:mb-2 block pointer-events-none">
+                      Guests
+                    </label>
+                    <div className="flex items-center gap-2 text-primary-foreground">
+                      <Users size={14} className="text-accent sm:w-[18px] sm:h-[18px]" />
+                      <span className="font-light text-sm sm:text-base">{guests} {guests === 1 ? "Guest" : "Guests"}</span>
+                    </div>
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-48 p-4" align="start">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">Guests</span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => setGuests(Math.max(1, guests - 1))}
+                        className="w-7 h-7 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
+                      >
+                        <Minus size={14} />
+                      </button>
+                      <span className="text-sm w-4 text-center">{guests}</span>
+                      <button
+                        onClick={() => setGuests(Math.min(10, guests + 1))}
+                        className="w-7 h-7 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
 
               {/* CTA Button */}
               <motion.button
@@ -162,6 +225,7 @@ const Hero = () => {
                 whileTap={{ scale: 0.98 }}
                 onHoverStart={() => setIsHovered(true)}
                 onHoverEnd={() => setIsHovered(false)}
+                onClick={() => navigate("/apartments")}
                 className="col-span-2 lg:col-span-1 w-full h-12 sm:h-full sm:min-h-[52px] bg-accent text-accent-foreground font-medium text-xs sm:text-sm uppercase tracking-luxury transition-all duration-500 hover:bg-accent/90 flex items-center justify-center gap-2"
               >
                 Check Availability
