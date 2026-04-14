@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, User, Heart, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import aurelianLogo from "@/assets/aurelian-logo.webp";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -111,13 +112,12 @@ const Header = () => {
       <nav className="container mx-auto px-4 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link
-            to="/"
-            className={`font-serif text-2xl lg:text-3xl font-light tracking-wide transition-colors duration-300 ${
-              showTransparent ? "text-primary-foreground" : "text-foreground"
-            }`}
-          >
-            Aurelian
+          <Link to="/">
+            <img
+              src={aurelianLogo}
+              alt="Aurelian Resort & Spa"
+              className="h-10 lg:h-12 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
