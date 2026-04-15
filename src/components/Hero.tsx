@@ -8,6 +8,7 @@ import { Calendar } from "@/components/ui/calendar";
 
 // Import the hero image
 import heroHotel from "@/assets/hero-hotel.jpg";
+import aurelianLogoWhite from "@/assets/aurelian-logo-white.png";
 
 const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -90,14 +91,17 @@ const Hero = () => {
 
         {/* Main Heading */}
         <div className="mb-4 sm:mb-6">
-          <motion.h1
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8, ease: [0.65, 0, 0.35, 1] }}
-            className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light text-primary-foreground leading-none tracking-tight"
           >
-            Aurelian
-          </motion.h1>
+            <img
+              src={aurelianLogoWhite}
+              alt="Aurelian"
+              className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto mx-auto"
+            />
+          </motion.div>
         </div>
 
         {/* Subtitle */}

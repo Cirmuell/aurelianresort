@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
+import aurelianLogoWhite from "@/assets/aurelian-logo-white.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -47,8 +48,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <Link to="/" className="font-serif text-3xl font-light text-background">
-              Aurelian
+            <Link to="/">
+              <img src={aurelianLogoWhite} alt="Aurelian" className="h-10 w-auto" />
             </Link>
             <p className="text-background/60 text-sm mt-4 max-w-xs font-light leading-relaxed">
               Where luxury meets serenity. An oceanfront sanctuary in the heart of the Maldives.

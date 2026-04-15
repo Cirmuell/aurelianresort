@@ -71,7 +71,6 @@ const Header = () => {
     { label: "Experiences", href: "/experiences" },
     { label: "Dining", href: "/dining" },
     { label: "Spa & Wellness", href: "/spa" },
-    { label: "Contact", href: "/#contact" },
   ];
 
   const isHomePage = location.pathname === "/";
