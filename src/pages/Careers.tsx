@@ -7,27 +7,27 @@ import { Button } from "@/components/ui/button";
 
 const positions = [
   {
-    title: "Senior Product Designer",
-    department: "Design",
-    location: "New York, NY",
+    title: "Guest Experience Manager",
+    department: "Hospitality",
+    location: "Aurelian Resort",
     type: "Full-time",
   },
   {
-    title: "Full Stack Developer",
-    department: "Engineering",
-    location: "Remote",
+    title: "Executive Chef",
+    department: "Culinary",
+    location: "Aurelian Resort",
     type: "Full-time",
   },
   {
-    title: "Real Estate Agent",
-    department: "Sales",
-    location: "Brooklyn, NY",
+    title: "Senior Spa Therapist",
+    department: "Wellness",
+    location: "Aurelian Resort",
     type: "Full-time",
   },
   {
-    title: "Marketing Manager",
+    title: "Digital Marketing Specialist",
     department: "Marketing",
-    location: "New York, NY",
+    location: "Remote",
     type: "Full-time",
   },
 ];
@@ -49,9 +49,9 @@ const Careers = () => {
               Join Our Team
             </h1>
             <p className="text-lg text-muted-foreground">
-              Help us transform the apartment rental experience. We're looking
-              for passionate people who care about design, technology, and
-              making cities more livable.
+              At Aurelian Resort & Spa, we believe exceptional experiences begin
+              with exceptional people. Join a team dedicated to crafting
+              unforgettable moments for every guest.
             </p>
           </motion.div>
 
@@ -110,8 +110,9 @@ const Careers = () => {
               Don't see a fit?
             </h2>
             <p className="text-muted-foreground mb-4">
-              We're always looking for talented people. Send us your resume and
-              we'll reach out when we have an opening that matches your skills.
+              We're always seeking passionate hospitality professionals. Send us
+              your resume and we'll reach out when an opening matches your
+              expertise.
             </p>
             <Button>Send General Application</Button>
           </motion.div>
