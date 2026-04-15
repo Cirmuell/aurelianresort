@@ -99,7 +99,7 @@ const Hero = () => {
             <img
               src={aurelianLogoWhite}
               alt="Aurelian"
-              className="h-20 sm:h-28 md:h-36 lg:h-44 w-auto mx-auto"
+              className="h-16 sm:h-20 md:h-24 lg:h-28 w-auto mx-auto"
             />
           </motion.div>
         </div>
