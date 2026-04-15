@@ -19,7 +19,7 @@ const Terms = () => {
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-foreground mb-4">
               Terms of Service
             </h1>
-            <p className="text-muted-foreground">Last updated: January 2026</p>
+            <p className="text-muted-foreground">Last updated: April 2026</p>
           </motion.div>
 
           <motion.div
@@ -34,53 +34,59 @@ const Terms = () => {
                   1. Acceptance of Terms
                 </h2>
                 <p>
-                  By accessing and using the Maison platform, you agree to be bound by
-                  these Terms of Service and all applicable laws and regulations. If you
-                  do not agree with any part of these terms, you may not use our services.
+                  By accessing and using the Aurelian Resort & Spa website and
+                  services, you agree to be bound by these Terms of Service and all
+                  applicable laws and regulations. If you do not agree with any part
+                  of these terms, you may not use our services.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                  2. Use of Service
+                  2. Reservations & Cancellations
                 </h2>
                 <p>
-                  Maison provides a platform connecting prospective tenants with apartment
-                  listings. You agree to use the service only for lawful purposes and in
-                  accordance with these terms. You are responsible for maintaining the
-                  confidentiality of your account information.
+                  All reservations are subject to availability and confirmation.
+                  Cancellations made more than 48 hours prior to check-in are fully
+                  refundable. Cancellations within 48 hours may be subject to a fee
+                  equivalent to one night's stay. No-shows will be charged the full
+                  reservation amount.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                  3. User Accounts
+                  3. Guest Conduct
                 </h2>
                 <p>
-                  When you create an account, you must provide accurate and complete
-                  information. You are responsible for all activities that occur under
-                  your account and must notify us immediately of any unauthorized use.
+                  Guests are expected to conduct themselves with respect for fellow
+                  guests, staff, and the property. Aurelian Resort & Spa reserves
+                  the right to refuse service or terminate a stay if guest conduct
+                  is deemed disruptive or damaging to the property.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                  4. Listing Information
+                  4. Spa & Dining Services
                 </h2>
                 <p>
-                  While we strive to ensure all listing information is accurate, we cannot
-                  guarantee the accuracy of all details. Property availability, pricing,
-                  and features are subject to change without notice.
+                  Spa treatments and dining reservations are subject to separate
+                  booking terms. Guests should arrive 15 minutes prior to scheduled
+                  spa appointments. Late arrivals may result in shortened treatment
+                  times without a reduction in fee.
                 </p>
               </section>
 
               <section>
                 <h2 className="font-serif text-xl font-medium text-foreground mb-4">
-                  5. Privacy
+                  5. Liability
                 </h2>
                 <p>
-                  Your privacy is important to us. Please review our Privacy Policy to
-                  understand how we collect, use, and protect your personal information.
+                  While we take every precaution to ensure guest safety, Aurelian
+                  Resort & Spa is not liable for personal injury, loss, or damage
+                  to personal belongings during your stay. In-room safes are
+                  provided for the safekeeping of valuables.
                 </p>
               </section>
 
@@ -89,8 +95,8 @@ const Terms = () => {
                   6. Contact
                 </h2>
                 <p>
-                  If you have any questions about these Terms of Service, please contact
-                  us at legal@maison.com.
+                  If you have any questions about these Terms of Service, please
+                  contact us at legal@aurelianresort.com.
                 </p>
               </section>
             </div>

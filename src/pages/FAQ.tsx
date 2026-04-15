@@ -11,44 +11,44 @@ import {
 
 const faqs = [
   {
-    question: "How do I schedule a viewing?",
+    question: "How do I make a reservation?",
     answer:
-      "You can schedule a viewing by clicking on any apartment listing and using the 'Schedule a Viewing' form. Choose your preferred date and time, and our team will confirm your appointment within 24 hours.",
+      "You can reserve a suite directly through our website by selecting your preferred dates and room type, or by contacting our concierge team. We'll confirm your booking within 24 hours.",
   },
   {
-    question: "What documents do I need to apply?",
+    question: "What is the cancellation policy?",
     answer:
-      "Typically, you'll need a valid ID, proof of income (pay stubs or employment letter), references from previous landlords, and a completed application form. Our team will guide you through the specific requirements for each property.",
+      "Cancellations made more than 48 hours before check-in are fully refundable. Cancellations within 48 hours may incur a fee equivalent to one night's stay. Please refer to our Terms of Service for full details.",
   },
   {
-    question: "Is there an application fee?",
+    question: "What time is check-in and check-out?",
     answer:
-      "Application fees vary by property. Most applications include a credit check fee. We strive to keep these costs minimal and transparent throughout the process.",
+      "Check-in begins at 3:00 PM and check-out is at 11:00 AM. Early check-in and late check-out may be available upon request, subject to availability.",
   },
   {
-    question: "How long does the approval process take?",
+    question: "Do I need to book spa treatments in advance?",
     answer:
-      "Once we receive your complete application, the approval process typically takes 2-3 business days. We'll keep you updated at every step via email.",
+      "We recommend booking spa treatments at least 24 hours in advance to secure your preferred time and therapist. Walk-in appointments are accommodated based on availability.",
   },
   {
-    question: "Can I negotiate the rent?",
+    question: "Is dining included with my stay?",
     answer:
-      "Rental terms are set by property owners, but we're happy to facilitate discussions about lease terms, move-in dates, and other arrangements that work for both parties.",
+      "Room rates do not include dining by default. However, we offer several packages that include breakfast, half-board, or full-board options. Our restaurants are also open to all guests for à la carte dining.",
   },
   {
-    question: "What's included in the rent?",
+    question: "What experiences and excursions are available?",
     answer:
-      "Inclusions vary by property and are clearly listed on each apartment page. Common inclusions may be water, trash, and building amenities. Individual utilities are typically the tenant's responsibility.",
+      "We offer a curated selection of experiences including guided nature excursions, private yacht charters, cultural tours, wine tastings, and wellness retreats. Visit our Experiences page or speak with the concierge to plan your itinerary.",
   },
   {
-    question: "Do you accept pets?",
+    question: "Is the resort family-friendly?",
     answer:
-      "Pet policies vary by property. Apartments that are pet-friendly will display a 'Pet Friendly' tag in their amenities. Additional deposits or monthly pet fees may apply.",
+      "Absolutely. We welcome families and offer dedicated children's activities, family suites, and kid-friendly dining menus. Babysitting services are also available upon request.",
   },
   {
-    question: "How do I save apartments I'm interested in?",
+    question: "How can I contact the resort?",
     answer:
-      "Create an account and click the heart icon on any apartment to save it to your favorites. You can access all saved apartments from your dashboard.",
+      "You can reach us through the Reserve Now button on our website, by emailing concierge@aurelianresort.com, or by calling our front desk. Our team is available 24/7 to assist you.",
   },
 ];
 
@@ -69,7 +69,7 @@ const FAQ = () => {
               Frequently Asked Questions
             </h1>
             <p className="text-muted-foreground">
-              Find answers to common questions about renting with Maison.
+              Everything you need to know about your stay at Aurelian Resort & Spa.
             </p>
           </motion.div>
 

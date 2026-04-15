@@ -7,27 +7,27 @@ import { Button } from "@/components/ui/button";
 
 const pressArticles = [
   {
-    publication: "The New York Times",
-    title: "Maison Is Redefining Apartment Hunting for the Design-Conscious",
-    date: "December 2025",
+    publication: "Condé Nast Traveler",
+    title: "Aurelian Resort & Spa: The New Standard in Luxury Hospitality",
+    date: "March 2026",
     url: "#",
   },
   {
     publication: "Architectural Digest",
-    title: "The Curated Rental Platform That's Changing How We Find Homes",
-    date: "November 2025",
+    title: "Inside the Design Philosophy of Aurelian's Award-Winning Suites",
+    date: "February 2026",
     url: "#",
   },
   {
-    publication: "Forbes",
-    title: "30 Under 30: The Founders Behind Maison's Rapid Growth",
-    date: "October 2025",
+    publication: "Forbes Travel Guide",
+    title: "Why Aurelian Resort Earned Its Five-Star Rating in Record Time",
+    date: "January 2026",
     url: "#",
   },
   {
-    publication: "Curbed",
-    title: "Why Design-Forward Renters Are Flocking to This New Platform",
-    date: "September 2025",
+    publication: "Robb Report",
+    title: "The Culinary Journey at Aurelian: Farm-to-Table Elevated",
+    date: "December 2025",
     url: "#",
   },
 ];
@@ -49,7 +49,8 @@ const Press = () => {
               Press & Media
             </h1>
             <p className="text-lg text-muted-foreground">
-              Read about Maison in the news and access our media resources.
+              Discover what the world's leading publications are saying about
+              Aurelian Resort & Spa.
             </p>
           </motion.div>
 
@@ -106,13 +107,14 @@ const Press = () => {
                   Media Contact
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  For press inquiries, please reach out to our communications team.
+                  For press inquiries, interviews, or filming requests, please
+                  reach out to our communications team.
                 </p>
                 <a
-                  href="mailto:press@maison.com"
+                  href="mailto:press@aurelianresort.com"
                   className="text-accent hover:underline"
                 >
-                  press@maison.com
+                  press@aurelianresort.com
                 </a>
               </div>
 
@@ -121,7 +123,8 @@ const Press = () => {
                   Brand Assets
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  Download our logo and brand guidelines for editorial use.
+                  Download our logo, photography, and brand guidelines for
+                  editorial use.
                 </p>
                 <Button variant="outline" className="gap-2">
                   <Download size={16} />
