@@ -121,7 +121,7 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation - absolutely centered to viewport */}
-          <div className="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <div className="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-[58%]">
             {navItems.map((item) => (
               <button
                 key={item.label}
