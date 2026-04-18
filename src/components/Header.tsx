@@ -110,7 +110,7 @@ const Header = () => {
       }`}
     >
       <nav className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="relative flex items-center justify-between">
           {/* Logo */}
           <Link to="/">
             <img
@@ -120,8 +120,8 @@ const Header = () => {
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-10">
+          {/* Desktop Navigation - absolutely centered to viewport */}
+          <div className="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
             {navItems.map((item) => (
               <button
                 key={item.label}
